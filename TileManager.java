@@ -2,9 +2,6 @@
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -12,31 +9,29 @@ public class TileManager {
 
     private final Tile[] tile;
     private final GamePanel gp;
-    private final int mapTileNum[][];
-    private final int decorationTileNum[][];
+    private int mapTileNum[][];
+    private int decorationTileNum[][];
     private final TileCatalog tc = new TileCatalog();
-    private final Random random = new Random(123);
+    private final Random random = new Random(); //kolla fixa isblocked och hasbridge till cols
     private boolean isBlocked[][];
     private boolean hasBridge[][];
 
     public TileManager(GamePanel gp, MapType mapType) {
         this.gp = gp;
         tile = new Tile[15];
-        this.mapTileNum = new int[gp.worldCol][gp.worldRow];
-        this.decorationTileNum = new int[gp.worldCol][gp.worldRow];
-        this.isBlocked = new boolean[gp.worldSizeX][gp.worldSizeX];
-        this.hasBridge = new boolean[gp.worldSizeX][gp.worldSizeX];
+    }
 
-        switch (mapType) {
-            case GENERATED -> {
-                generativeMap();
-                generateFlora();
-            }
-            case MAP ->
-                loadMap();
-        }
-        smoothMap();
-
+    public void setMapSize(int mapCol, int mapRow){
+        mapTileNum = new int[mapCol][mapRow];
+        decorationTileNum = new int[mapCol][mapRow];
+        isBlocked = new boolean[mapCol*gp.tileSize][mapRow*gp.tileSize];
+        hasBridge = new boolean[mapCol][mapRow];
+    }
+    public void setMapTileNum(int x, int y, int tileID){
+        mapTileNum[x][y] = tileID;
+    }
+    public void setDecorationTileNum(int x, int y, int tileID){
+        decorationTileNum[x][y] = tileID;
     }
 
     public void setIsBlocked(Rectangle collision) {
@@ -66,7 +61,10 @@ public class TileManager {
         }
     }
     public boolean isBridge(int x, int y){
-        return hasBridge[x][y] == true;
+        if (x < gp.worldCol && x > 0 && y > 0 && y < gp.worldRow) {
+            return hasBridge[x][y] == true;
+        }       
+        return false;
     }
     public boolean IsBlocked(int x, int y) {
         return isBlocked[x][y] == true;
@@ -74,6 +72,9 @@ public class TileManager {
 
     public Tile getTileNum(int x, int y) {
         return tc.getTile(mapTileNum[(int) x][(int) y]);
+    }
+    public int getMapTileNum(int x, int y){
+        return mapTileNum[x][y];
     }
     public boolean isWaterTile(int x, int y){
         return tc.isWaterTile(getTileNum(x, y));
@@ -91,7 +92,7 @@ public class TileManager {
     }
 
     public void setTile(int x, int y, int toTile) {
-        if (x <= gp.worldCol && x > 0 && y > 0 && y <= gp.worldRow) {
+        if (x < gp.worldCol && x > 0 && y > 0 && y < gp.worldRow) {
             mapTileNum[x][y] = toTile;
             decorationTileNum[x][y] = 0;
         }
@@ -109,53 +110,15 @@ public class TileManager {
     }
 
     public Point findFreePosition() {
-        int worldPadding = 15;
+        int worldPadding = 5;
         for (int i = 0; i < 100; i++) {
             int x = random.nextInt(worldPadding, gp.worldCol - worldPadding) * gp.tileSize;
             int y = random.nextInt(worldPadding, gp.worldRow - worldPadding) * gp.tileSize;
-            if (!(isSolid(x, y)) && !(getTileNum((int) x / gp.tileSize, (int) y / gp.tileSize) == tile[3])) {
+            if (!(isSolid(x, y))) {
                 return new Point(x, y);
             }
         }
         return null;
-    }
-
-    private void generativeMap() {
-        int spacing = 10;
-        int gridCols = (gp.worldCol / spacing) + 2; //dela upp världen i en mindre rutnät: var tioende tile har en random siffra, som "flaggor"
-        int gridRows = (gp.worldRow / spacing) + 2;
-        double grid[][] = new double[gridCols][gridRows];
-
-        for (int a = 0; a < gridRows; a++) {
-            for (int b = 0; b < gridCols; b++) {
-                grid[b][a] = random.nextDouble(); //sätter en random 0-1 siffra på varje "flagga" i världen
-            }
-        }
-        for (int i = 0; i < gp.worldRow; i++) {
-            for (int j = 0; j < gp.worldCol; j++) {
-                int a = j / spacing; //vilken ruta den aktuella tilen tillhör i det mindre 9x9
-                int b = i / spacing;
-
-                //detta räknar ut tilens nuvarande position till flaggan, från 0 till 1. 0 = vänster flagga, 0.9 = höger flagga
-                double tx = (j % spacing) / (double) spacing;  //2 % 10 = 2 / 10 = 0.2, alltså värdet på tilen i korrelation mellan vänster och höger flagga. 
-                double ty = (i % spacing) / (double) spacing;  // samma som ovan för Y
-
-                //linear interpolation
-                double top = lerp(grid[a][b], grid[a + 1][b], tx); //rutans övre kant, som blandar värde mellan vänster och höger flagga
-                double bottom = lerp(grid[a][b + 1], grid[a + 1][b + 1], tx); //rutans undre kant, gör samma sak
-                double value = lerp(top, bottom, ty); //blandar övre och undre kanten för att mjukt värde
-
-                if (value < 0.32) {
-                    mapTileNum[j][i] = 1; //vatten
-                } else if (value < 0.40) {
-                    mapTileNum[j][i] = 3;//sand
-                } else if (value < 0.85) {
-                    mapTileNum[j][i] = 0;//gräs
-                } else {
-                    mapTileNum[j][i] = 4;//jord
-                }
-            }
-        }
     }
     private boolean smoothAgainst(int[] smoothAgainst, int tile){ 
         for (int i : smoothAgainst) {
@@ -165,7 +128,7 @@ public class TileManager {
         } 
         return false;
     }
-    private void smoothMap() {
+    public void smoothMap() {
         int[][] tilesToSwap = new int[gp.worldCol][gp.worldRow];
         int[][] tilesToSmooth = new int[gp.worldCol][gp.worldRow];
         ArrayList<TileSmoothing> smoothingTiles = new ArrayList<>();
@@ -261,98 +224,6 @@ public class TileManager {
                     setTile(y, z, tilesToSwap[y][z]);
                 }
             }
-        }
-    }
-
-    private void generateFlora() {
-        for (int i = 0; i < gp.worldRow; i++) {
-            for (int j = 0; j < gp.worldCol; j++) {
-                if ((mapTileNum[j][i] == 0 || mapTileNum[j][i] == 16 || mapTileNum[j][i] == 17 || mapTileNum[j][i] == 18) && !IsBlocked(j, i)) {
-                    if (random.nextInt(15) == 0) {
-                        if (random.nextInt(25) == 0) {
-                            decorationTileNum[j][i] = 10; //poppy
-                        }
-                        if (random.nextInt(5) == 0) {
-                            decorationTileNum[j][i] = 13; //grass1
-                        }
-                        if (random.nextInt(10) == 0) {
-                            decorationTileNum[j][i] = 14; //grass2
-                        }
-                        if (random.nextInt(8) == 0) {
-                            decorationTileNum[j][i] = 15; //grass3
-                        }
-                        if (random.nextInt(12) == 0) {
-                            decorationTileNum[j][i] = 19; //grass3
-                        }
-                        if (random.nextInt(15) == 0) {
-                            decorationTileNum[j][i] = 20; //grass3
-                        }
-                        if (random.nextInt(50) == 0) {
-                            decorationTileNum[j][i] = 11; //poppypatch
-                        }
-                        if (random.nextInt(20) == 0) {
-                            decorationTileNum[j][i] = 7; //rose
-                        }
-                        if (random.nextInt(50) == 0) {
-                            decorationTileNum[j][i] = 8; //rosepatch
-                        }
-                        if (random.nextInt(40) == 0) {
-                            decorationTileNum[j][i] = 9; //leaves
-                        }
-                        if (random.nextInt(50) == 0) {
-                            decorationTileNum[j][i] = 12; //leaves
-                        }
-                    }
-                }
-                if (mapTileNum[j][i] == 1) {
-                    if (random.nextInt(15) == 0) {
-                        if (random.nextInt(5) == 0) {
-                            decorationTileNum[j][i] = 29;
-                        }
-                    }
-                }
-                if (mapTileNum[j][i] == 3 && !IsBlocked(j, i)) {
-                    if (random.nextInt(15) == 0) {
-                        if (random.nextInt(15) == 0) {
-                            decorationTileNum[j][i] = 30;
-                        }
-                        if (random.nextInt(16) == 0) {
-                            decorationTileNum[j][i] = 31;
-                        }
-                        if (random.nextInt(17) == 0) {
-                            decorationTileNum[j][i] = 32;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private double lerp(double a, double b, double t) {
-        return a + (b - a) * t; //Linjär interpolation för att räkna ut ett värde mellan punkt A och punkt B.
-        //T finns för att bestämma hur långt vi kommit mellan A och B. T:0 = A, T:0.5 = halvvägs till B, T:1 = B
-    }
-
-    private void loadMap() {
-        try (InputStream is = getClass().getResourceAsStream("/Maps/tile_Map2.txt");) { //laddar in din textfil
-            if (is == null) {
-                throw new Exception("Map is null");
-            }
-            BufferedReader br = new BufferedReader(new InputStreamReader(is));
-            for (int i = 0; i < gp.worldRow; i++) {
-                String line = br.readLine();
-                if (line == null) {
-                    throw new Exception("line är null");
-                }
-                String numbers[] = line.split(" ");
-                for (int j = 0; j < gp.worldCol; j++) {
-                    int num = Integer.parseInt(numbers[j]);
-                    mapTileNum[j][i] = num;
-                }
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
         }
     }
 

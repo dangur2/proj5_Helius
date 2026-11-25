@@ -21,18 +21,15 @@ public class Player extends Entity {
     private int targetCol, targetRow;
     private Image attImage;
     private double attImageRot;
-    private final TileManager tm;
     private Item selectedItem;
     private Point handPoint, toolPoint;
 
-    public Player(TileManager tm, GamePanel gp) {
+    public Player(GamePanel gp) {
         this.gp = gp;
         this.currHealth = 100;
         this.currStamina = 100;
-        this.tm = tm;
         collArea = new Rectangle(10, 25, 12, 7);
         inventory = new Inventory(new Item[36]);
-        setStartingValues(tm.findFreePosition());
         setPlayerImage();
     }
 
@@ -120,7 +117,7 @@ public class Player extends Entity {
         return targetRow;
     }
 
-    public void LeftClick(int mx, int my, int selectedSlot, ArrayList<Rectangle> slots, WorldSpawn ws) {
+    public void LeftClick(int mx, int my, int selectedSlot, ArrayList<Rectangle> slots, WorldSpawn ws, TileManager currTileManager) {
         if (attacking || harvesting) {
             return;
         }
@@ -138,12 +135,12 @@ public class Player extends Entity {
 
         boolean hit = false;
 
-        Tile lookedTile = tm.getTileNum(targetCol, targetRow);
+        Tile lookedTile = currTileManager.getTileNum(targetCol, targetRow);
         switch (selectedItem.getItemType()) {
             case HOE, SHOVEL -> {
                 hit = canHarvest(lookedTile, selectedItem);
                 if (hit && currStamina > 0) {
-                    tm.setTile(targetCol, targetRow, lookedTile.setTile);
+                    currTileManager.setTile(targetCol, targetRow, lookedTile.setTile);
                     if (selectedItem.getItemType() == ItemType.HOE) {
                         gp.playSound(SoundEffect.HOE);
                     }
@@ -176,7 +173,7 @@ public class Player extends Entity {
                         inventory.decreaseQuantity(selectedSlot);
                     }
                 }
-                else if (!tm.isSolid((int) targetCol * gp.tileSize, (int) targetRow * gp.tileSize)) {
+                else if (!currTileManager.isSolid((int) targetCol * gp.tileSize, (int) targetRow * gp.tileSize)) {
                     if (ws.PlaceFurniture(targetCol, targetRow, selectedItem)) {
                         inventory.decreaseQuantity(selectedSlot);
                     }
@@ -207,10 +204,11 @@ public class Player extends Entity {
         attImage = item.getHeldIcon();
     }
 
-    private void setStartingValues(Point p) {
-        speed = 150; //150 default
-        x = p.x;
-        y = p.y;
+    public void setStartingValues(TileManager currTileManager) {
+        Point spawnPoint = currTileManager.findFreePosition();
+        speed = 950; //150 default
+        x = spawnPoint.x;
+        y = spawnPoint.y;
         playerCollision = true;
         direction = Direction.IDLE;
     }

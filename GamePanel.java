@@ -20,33 +20,33 @@ public class GamePanel extends JPanel implements ClickListener {
     public final int worldSizeY = worldRow * tileSize;
 
     private final KeyHandler kh;
-    private final TileManager tileManager;
     private final Player player;
     private final Camera camera;
     private final HudView hudView;
-    private final WorldSpawn worldSpawn;
+    private WorldSpawn currWorldSpawn;
     private final PlayerHealthView playerHealthView;
     private final GameEngine gameEngine;
     private final PauseMenuView pauseMenu;
     private final MouseHandler mouseHandler;
     private final InventoryViewManager inventoryViewManager;
     private final ItemCatalog itemCatalog;
+    private final LevelManager levelManager;
     private volatile ArrayList<RenderObjects> ySort = new ArrayList<>();
+    private TileManager currTileManager;
 
     public GamePanel(MapType mapType, MouseHandler mh, GameEngine ge) {
         this.itemCatalog = new ItemCatalog();
-        this.tileManager = new TileManager(this, mapType);
-        this.player = new Player(tileManager, this);
+        this.player = new Player(this);
         this.camera = new Camera(worldSizeX, worldSizeY, screenSizeX, screenSizeY);
         this.playerHealthView = new PlayerHealthView();
         this.hudView = new HudView(player, this);
         this.gameEngine = ge;
         this.pauseMenu = new PauseMenuView(ge);
         this.mouseHandler = mh;
-        this.worldSpawn = new WorldSpawn(tileManager, this, itemCatalog, player);
         this.inventoryViewManager = new InventoryViewManager(player.getInventory(), itemCatalog);
         this.kh = new KeyHandler(ge, hudView, inventoryViewManager);
-
+        this.levelManager = new LevelManager(this, mapType, itemCatalog, player);
+        
         this.addKeyListener(kh);
         this.addMouseListener(mh);
         this.addMouseMotionListener(mh);
@@ -56,11 +56,14 @@ public class GamePanel extends JPanel implements ClickListener {
 
     public void setRenderObjects(){
         ArrayList<RenderObjects> newySort = new ArrayList<>();
-        for (Point i : worldSpawn.getGroundResources().keySet()) {
-            newySort.add(new RenderObjects((int) worldSpawn.getGroundResources().get(i).getySort()+(int)i.getY(), i, worldSpawn.getGroundResources().get(i)));
+        for (Point i : currWorldSpawn.getGroundResources().keySet()) {
+            newySort.add(new RenderObjects((int) currWorldSpawn.getGroundResources().get(i).getySort()+(int)i.getY(), i, currWorldSpawn.getGroundResources().get(i)));
         }
-        for (Point i : worldSpawn.getPlacedFurniture().keySet()) {
-            newySort.add(new RenderObjects((int) i.getY()+(int)worldSpawn.getPlacedFurniture().get(i).getYsort(), i, worldSpawn.getPlacedFurniture().get(i)));
+        for (Point i : currWorldSpawn.getPlacedFurniture().keySet()) {
+            newySort.add(new RenderObjects((int) i.getY()+(int)currWorldSpawn.getPlacedFurniture().get(i).getYsort(), i, currWorldSpawn.getPlacedFurniture().get(i)));
+        }
+        for (Point i : currWorldSpawn.getPlacedStructures().keySet()) {
+            newySort.add(new RenderObjects((int) i.getY()+(int)currWorldSpawn.getPlacedStructures().get(i).getYSort(), i, currWorldSpawn.getPlacedStructures().get(i)));
         }
         newySort.add(new RenderObjects((int) player.getY()+player.getPlayerY(), null, player));
         newySort.sort(Comparator.comparingInt(r -> r.getY()));
@@ -71,19 +74,19 @@ public class GamePanel extends JPanel implements ClickListener {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
-        tileManager.draw(g2, camera);
-        worldSpawn.draw(g2, camera);
+        levelManager.draw(g2, camera);
+        if (currWorldSpawn != null) {
+            currWorldSpawn.draw(g2, camera);
+        }
         ySort.forEach(i -> {
             if (i.getObject() instanceof Player) {
                 player.draw(g2, camera);
             } else if (i.getObject() instanceof PlacedFurniture currFur){
                 currFur.draw(g2, camera, (int) i.getLocation().getX(), (int) i.getLocation().getY());
-                // g2.setColor(Color.blue);
-                // g2.drawRect((int) currFur.getCollArea().getX() - (int)camera.getTx(), (int) currFur.getCollArea().getY() - (int) camera.getTy(), (int) currFur.getCollArea().getWidth(), (int) currFur.getCollArea().getHeight());
             } else if (i.getObject() instanceof PlacedResource resource){
                 g2.drawImage(resource.getResource().image, (int) resource.getSpriteX() - (int)camera.getTx(), (int) i.getLocation().getY() - (int) camera.getTy(), null);
-                // g2.setColor(Color.blue);
-                // g2.drawRect((int) resource.getCollArea().getX() - (int)camera.getTx(), (int) resource.getCollArea().getY() - (int) camera.getTy(), (int) resource.getCollArea().getWidth(), (int) resource.getCollArea().getHeight());
+            } else if (i.getObject() instanceof PlacedStructure structure){
+                g2.drawImage(structure.getStructure().sprite, (int) structure.getSpriteX() - (int)camera.getTx(), (int) i.getLocation().getY() - (int) camera.getTy(), null);
             }
         });
         if (!inventoryViewManager.currentlyDrawing()) {
@@ -96,18 +99,22 @@ public class GamePanel extends JPanel implements ClickListener {
         if (gameEngine.getState() == GameState.PAUSE) {
             pauseMenu.draw(g2);
         }
-
     }
 
     public void tick(double dt) {
+        currTileManager = levelManager.getCurrTileManager();
+        currWorldSpawn = levelManager.getCurrWorldSpawn();
         setRenderObjects();
+        if (player.getX() == 0 && player.getY() == 0) {
+            player.setStartingValues(currTileManager);
+        }
         if (!inventoryViewManager.currentlyDrawing()) {
-            player.move(dt, kh.getDx(), kh.getDy(), worldSizeX, worldSizeY, tileManager);
+            player.move(dt, kh.getDx(), kh.getDy(), worldSizeX, worldSizeY, currTileManager);
             player.updateTarget(mouseHandler.getMx(), mouseHandler.getMy(), camera.getTx(), camera.getTy(), hudView.getSelectedItem());
             player.updateAttack();
             camera.follow(player);
-            worldSpawn.handleCollision(player, kh.isePressed(), this, mouseHandler.getMx(), mouseHandler.getMy());
-            worldSpawn.tick(dt);
+            currWorldSpawn.handleCollision(player, kh.isePressed(), this, mouseHandler.getMx(), mouseHandler.getMy());
+            currWorldSpawn.tick(dt);
         }
         repaint();
     }
@@ -124,7 +131,7 @@ public class GamePanel extends JPanel implements ClickListener {
                     inventoryViewManager.LeftClick(x, y);
                 } else {
                     hudView.LeftClick(x, y);
-                    player.LeftClick(x, y, hudView.getSelectedSlot(), hudView.getSlots(), worldSpawn);
+                    player.LeftClick(x, y, hudView.getSelectedSlot(), hudView.getSlots(), currWorldSpawn, currTileManager);
                 }
             }
             case GameState.PAUSE -> {
@@ -143,9 +150,9 @@ public class GamePanel extends JPanel implements ClickListener {
             case GameState.PLAYING -> {
                 if (!inventoryViewManager.currentlyDrawing()) {
                     hudView.RightClick(x, y);
-                    player.RightClick(x, y, worldSpawn, hudView.getSlots());
-                    if (worldSpawn.getChest() != null) {
-                        inventoryViewManager.setChest(worldSpawn.getChest());
+                    player.RightClick(x, y, currWorldSpawn, hudView.getSlots());
+                    if (currWorldSpawn.getChest() != null) {
+                        inventoryViewManager.setChest(currWorldSpawn.getChest());
                     }
                 } else {
                     inventoryViewManager.RightClick(x, y);
@@ -170,7 +177,6 @@ public class GamePanel extends JPanel implements ClickListener {
                 } else {
                     hudView.Hover(x, y);
                 }
-
             }
             case GameState.PAUSE -> {
             }
@@ -184,5 +190,4 @@ public class GamePanel extends JPanel implements ClickListener {
     public void playSound(SoundEffect i) {
         gameEngine.playSound(i);
     }
-
 }

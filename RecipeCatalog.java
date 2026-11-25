@@ -146,8 +146,8 @@ public class RecipeCatalog {
 
             recipe[13] = new ItemRecipe();
             recipe[13].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayBridge.png"));
-            recipe[13].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/bridge.png"));
-            recipe[13].name = "Bridge";
+            recipe[13].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/bridge_menu.png"));
+            recipe[13].name = "3x Bridge";
             recipe[13].craftedItem = new Item(itemCatalog.getItem(23));
             recipe[13].itemDescription = "Used on water";
             recipe[13].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(8),3));

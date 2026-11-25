@@ -5,7 +5,7 @@ public class TileCatalog {
     Tile[] tile;
 
     public TileCatalog(){
-        tile = new Tile[50];
+        tile = new Tile[55];
         setTiles();
     
     }
@@ -414,6 +414,46 @@ public class TileCatalog {
             tile[49].setTile = 1;
             tile[49].health = 0;
             tile[49].name = "bridge";
+
+            tile[50] = new Tile();
+            tile[50].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/caveStone.png"));
+            tile[50].collision = false;
+            tile[50].requiredTool = null;
+            tile[50].setTile = 1;
+            tile[50].health = 0;
+            tile[50].name = "caveFloor";
+
+            tile[51] = new Tile();
+            tile[51].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/caveWall.png"));
+            tile[51].collision = true;
+            tile[51].requiredTool = null;
+            tile[51].setTile = 1;
+            tile[51].health = 0;
+            tile[51].name = "caveWall";
+
+            tile[52] = new Tile();
+            tile[52].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/water_tile3.png"));
+            tile[52].collision = true;
+            tile[52].requiredTool = null;
+            tile[52].setTile = 1;
+            tile[52].health = 0;
+            tile[52].name = "water3";
+
+            tile[53] = new Tile();
+            tile[53].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/water_tile4.png"));
+            tile[53].collision = true;
+            tile[53].requiredTool = null;
+            tile[53].setTile = 1;
+            tile[53].health = 0;
+            tile[53].name = "water4";
+
+            tile[54] = new Tile();
+            tile[54].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/water_tile5.png"));
+            tile[54].collision = true;
+            tile[54].requiredTool = null;
+            tile[54].setTile = 1;
+            tile[54].health = 0;
+            tile[54].name = "water5";
 
         } catch (IOException e) {
         }
