@@ -1,7 +1,7 @@
 
 public class Camera {
     private double tx, ty;
-    private final int worldSizeX, worldSizeY, screenSizeX,screenSizeY;
+    private int worldSizeX, worldSizeY, screenSizeX,screenSizeY;
     public Camera(int worldSizeX, int worldSizeY, int screenSizeX, int screenSizeY){
         this.worldSizeX = worldSizeX;
         this.worldSizeY = worldSizeY;
@@ -33,5 +33,9 @@ public class Camera {
 
     public double getTy() {
         return ty;
+    }
+    public void setWorldSize(int x, int y){
+        this.worldSizeX = x;
+        this.worldSizeY = y;
     }
 }

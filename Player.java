@@ -212,6 +212,18 @@ public class Player extends Entity {
         playerCollision = true;
         direction = Direction.IDLE;
     }
+    public void setPosition(int posX, int posY){
+        x = posX;
+        y = posY;
+    }
+    public void savePosition(){
+        oldX = x;
+        oldY = y+32;
+    }
+    public void returnPosition(){
+        x = oldX;
+        y = oldY;
+    }
 
     private void setPlayerImage() {
         //förladda sprites när man gör gubben

@@ -24,8 +24,9 @@ public class WorldSpawn {
     private final GamePanel gp;
     private final Player player;
     private final FurnaceRecipeCatalog furnaceRecipeCatalog;
+    private final LevelManager levelManager;
 
-    public WorldSpawn(TileManager tm, GamePanel gp, ItemCatalog itemCatalog, Player player) {
+    public WorldSpawn(TileManager tm, GamePanel gp, ItemCatalog itemCatalog, Player player, LevelManager levelManager) {
         this.tm = tm;
         this.gp = gp;
         this.structureCatalog = new StructureCatalog();
@@ -34,6 +35,7 @@ public class WorldSpawn {
         this.furnitureCatalog = new FurnitureCatalog(itemCatalog);
         this.furnaceRecipeCatalog = new FurnaceRecipeCatalog(itemCatalog);
         this.player = player;
+        this.levelManager = levelManager;
     }
 
     public void tick(double dt) {
@@ -154,6 +156,7 @@ public class WorldSpawn {
                 System.out.println("couldnt spawn, point null");
                 continue;
             }
+            System.out.println(currPoint);
             PlacedStructure structureSpawn = new PlacedStructure(structure, currPoint);
             placedStructure.put(currPoint, structureSpawn);
             tm.setIsBlocked(structureSpawn.getCollArea());
@@ -207,19 +210,19 @@ public class WorldSpawn {
         resourceDrop.add(new PlacedItem(furniture.getFurniture().drop, new Point(dropCol * 32 + r.nextInt(-32, 32), dropRow * 32 + r.nextInt(-32, 32))));
     }
 
-    public void handleCollision(Player player, boolean ePressed, GamePanel gp, int mouseX, int mouseY) {
+    public boolean handleCollision(Player player, boolean ePressed, GamePanel gp, int mouseX, int mouseY) {
         for (PlacedItem i : groundItemsSpawn) {
             if (i.getBounds().intersects(player.getCollison()) && ePressed) {
                 gp.playSound(SoundEffect.PICKUP);
                 player.getInventory().addCopyOf(i.getItem());
                 groundItemsSpawn.remove(i);
-                break;
+                return true;
             }
         }
         for (Point i : placedStructure.keySet()) {
-            if (placedStructure.get(i).getEnterArea().intersects(player.getCollison()) && ePressed) {
-                System.out.println("du går in i grojtan");
-                break;
+            if (placedStructure.get(i).getEnterArea().intersects(player.getCollison())) {
+                levelManager.changeLevel(LevelType.CAVE, player);
+                return true;
             }
         }
         for (PlacedItem i : resourceDrop) {
@@ -227,9 +230,15 @@ public class WorldSpawn {
                 gp.playSound(SoundEffect.PICKUP);
                 player.getInventory().addCopyOf(i.getItem());
                 resourceDrop.remove(i);
-                break;
+                return true;
             }
         }
+        System.out.println(tm.getMapTileNum((int) player.getX()/gp.tileSize, (int)player.getY()/gp.tileSize));
+        if (levelManager.getCurrLevel() == LevelType.CAVE && levelManager.getCurrTileManager().getMapTileNum((int) player.getX()/gp.tileSize, (int)player.getY()/gp.tileSize) == 55 || levelManager.getCurrTileManager().getMapTileNum((int) player.getX()/gp.tileSize, (int)player.getY()/gp.tileSize) == 57) {
+            levelManager.changeLevel(LevelType.OVERWORLD, player);
+            return true;
+        }
+        return false;
     }
 
     public Chest getChest() {

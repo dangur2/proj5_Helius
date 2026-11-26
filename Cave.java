@@ -12,17 +12,16 @@ public class Cave implements Level{
     private final TileManager tileManager;
     private final Random random;
     private final WorldSpawn worldSpawn;
+    private final LevelManager levelManager;
 
     public Cave(GamePanel gamePanel, LevelManager levelManager, Random random, ItemCatalog itemCatalog, Player player){
         this.gamePanel = gamePanel;
         this.tileManager = new TileManager(gamePanel, null);
-        this.worldSpawn = new WorldSpawn(tileManager, gamePanel, itemCatalog, player);
+        this.worldSpawn = new WorldSpawn(tileManager, gamePanel, itemCatalog, player, levelManager);
         this.random = random;
+        this.levelManager = levelManager;
         
         loadMap();
-    }
-    public boolean swapLevel(){
-        return 
     }
 
     private void loadMap() {
@@ -63,7 +62,7 @@ public class Cave implements Level{
                 if ((tileManager.getMapTileNum(j, i) == 50) && !tileManager.IsBlocked(j, i)) {
                     if (random.nextInt(15) == 0) {
                         if (random.nextInt(25) == 0) {
-                            tileManager.setDecorationTileNum(j, i, 10); //poppy
+                            // tileManager.setDecorationTileNum(j, i, 10); //poppy
                         }
                     }
                 }
@@ -71,7 +70,7 @@ public class Cave implements Level{
                 if (tileManager.getMapTileNum(j, i) == 4 && !tileManager.IsBlocked(j, i)) {
                     if (random.nextInt(15) == 0) {
                         if (random.nextInt(15) == 0) {
-                            tileManager.setDecorationTileNum(j, i, 30);
+                            // tileManager.setDecorationTileNum(j, i, 30);
                         }
                     }
                 }

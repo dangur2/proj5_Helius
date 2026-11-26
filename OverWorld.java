@@ -15,7 +15,7 @@ public class OverWorld implements Level{
         this.levelManager = levelManager;
         this.random = random;
         this.tileManager = new TileManager(gamePanel, MapType.GENERATED);
-        this.worldSpawn = new WorldSpawn(tileManager, gamePanel, itemCatalog, player);
+        this.worldSpawn = new WorldSpawn(tileManager, gamePanel, itemCatalog, player, levelManager);
 
         tileManager.setMapSize(gamePanel.worldCol, gamePanel.worldRow);
         generativeMap();

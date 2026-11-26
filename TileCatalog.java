@@ -5,7 +5,7 @@ public class TileCatalog {
     Tile[] tile;
 
     public TileCatalog(){
-        tile = new Tile[55];
+        tile = new Tile[58];
         setTiles();
     
     }
@@ -454,6 +454,30 @@ public class TileCatalog {
             tile[54].setTile = 1;
             tile[54].health = 0;
             tile[54].name = "water5";
+
+            tile[55] = new Tile();
+            tile[55].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/caveStone2.png"));
+            tile[55].collision = false;
+            tile[55].requiredTool = null;
+            tile[55].setTile = 1;
+            tile[55].health = 0;
+            tile[55].name = "caveFloor2";
+
+            tile[56] = new Tile();
+            tile[56].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/water_tile6.png"));
+            tile[56].collision = true;
+            tile[56].requiredTool = null;
+            tile[56].setTile = 1;
+            tile[56].health = 0;
+            tile[56].name = "water6";
+
+            tile[57] = new Tile();
+            tile[57].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/caveStoneExit.png"));
+            tile[57].collision = false;
+            tile[57].requiredTool = null;
+            tile[57].setTile = 1;
+            tile[57].health = 0;
+            tile[57].name = "caveExit";
 
         } catch (IOException e) {
         }

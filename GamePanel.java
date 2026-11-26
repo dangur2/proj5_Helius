@@ -45,7 +45,7 @@ public class GamePanel extends JPanel implements ClickListener {
         this.mouseHandler = mh;
         this.inventoryViewManager = new InventoryViewManager(player.getInventory(), itemCatalog);
         this.kh = new KeyHandler(ge, hudView, inventoryViewManager);
-        this.levelManager = new LevelManager(this, mapType, itemCatalog, player);
+        this.levelManager = new LevelManager(this, mapType, itemCatalog, player, camera);
         
         this.addKeyListener(kh);
         this.addMouseListener(mh);

@@ -15,13 +15,22 @@ public class TileManager {
     private final Random random = new Random(); //kolla fixa isblocked och hasbridge till cols
     private boolean isBlocked[][];
     private boolean hasBridge[][];
+    private int mapCol;
+    private int mapRow;
 
     public TileManager(GamePanel gp, MapType mapType) {
         this.gp = gp;
         tile = new Tile[15];
     }
-
+    public int getWorldSizeX(){
+        return mapCol;
+    }
+    public int getWorldSizeY(){
+        return mapRow;
+    }
     public void setMapSize(int mapCol, int mapRow){
+        this.mapCol = mapCol;
+        this.mapRow = mapRow;
         mapTileNum = new int[mapCol][mapRow];
         decorationTileNum = new int[mapCol][mapRow];
         isBlocked = new boolean[mapCol*gp.tileSize][mapRow*gp.tileSize];
@@ -111,7 +120,7 @@ public class TileManager {
 
     public Point findFreePosition() {
         int worldPadding = 5;
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < 500; i++) {
             int x = random.nextInt(worldPadding, gp.worldCol - worldPadding) * gp.tileSize;
             int y = random.nextInt(worldPadding, gp.worldRow - worldPadding) * gp.tileSize;
             if (!(isSolid(x, y))) {
@@ -230,9 +239,9 @@ public class TileManager {
     public void draw(Graphics2D g2, Camera camera) {
 
         int startCol = Math.max(0, (int) camera.getTx() / gp.tileSize);
-        int endCol = Math.min(gp.worldCol, ((int) camera.getTx() + gp.screenSizeX) / gp.tileSize + 1);
+        int endCol = Math.min(mapCol, ((int) camera.getTx() + gp.screenSizeX) / gp.tileSize + 1);
         int startRow = Math.max(0, (int) camera.getTy() / gp.tileSize);
-        int endRow = Math.min(gp.worldRow, ((int) camera.getTy() + gp.screenSizeY) / gp.tileSize + 1);
+        int endRow = Math.min(mapRow, ((int) camera.getTy() + gp.screenSizeY) / gp.tileSize + 1);
 
         for (int i = startRow; i < endRow; i++) {
             for (int j = startCol; j < endCol; j++) {
