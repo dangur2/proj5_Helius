@@ -8,7 +8,7 @@ public class RecipeCatalog {
 
 
     public RecipeCatalog(ItemCatalog itemCatalog) {
-        this.recipe = new ItemRecipe[14];
+        this.recipe = new ItemRecipe[19];
         this.itemCatalog = itemCatalog;
         loadCraftingRecipies();
     }
@@ -95,14 +95,13 @@ public class RecipeCatalog {
             recipe[7].amount = 1;
 
             recipe[8] = new ItemRecipe();
-            recipe[8].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayCopperPickaxe.png"));
-            recipe[8].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/Sprites/hotbar_copperPickaxe.png"));
-            recipe[8].name = "Copper Pickaxe";
-            recipe[8].craftedItem = new Item(itemCatalog.getItem(19));
-            recipe[8].itemDescription = "Used to mine rocks";
-            recipe[8].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(6),2));
-            recipe[8].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(17),3));
-            recipe[8].amount = 1;
+            recipe[8].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayBridge.png"));
+            recipe[8].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/bridge_menu.png"));
+            recipe[8].name = "3x Bridge";
+            recipe[8].craftedItem = new Item(itemCatalog.getItem(23));
+            recipe[8].itemDescription = "Used on water";
+            recipe[8].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(8),3));
+            recipe[8].amount = 3;
 
             recipe[9] = new ItemRecipe();
             recipe[9].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayCopperSword.png"));
@@ -145,13 +144,64 @@ public class RecipeCatalog {
             recipe[12].amount = 1;
 
             recipe[13] = new ItemRecipe();
-            recipe[13].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayBridge.png"));
-            recipe[13].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/bridge_menu.png"));
-            recipe[13].name = "3x Bridge";
-            recipe[13].craftedItem = new Item(itemCatalog.getItem(23));
-            recipe[13].itemDescription = "Used on water";
-            recipe[13].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(8),3));
-            recipe[13].amount = 3;
+            recipe[13].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayCopperPickaxe.png"));
+            recipe[13].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/Sprites/hotbar_copperPickaxe.png"));
+            recipe[13].name = "Copper Pickaxe";
+            recipe[13].craftedItem = new Item(itemCatalog.getItem(19));
+            recipe[13].itemDescription = "Used to mine rocks";
+            recipe[13].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(6),2));
+            recipe[13].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(17),3));
+            recipe[13].amount = 1;
+
+            recipe[14] = new ItemRecipe();
+            recipe[14].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayIronPickaxe.png"));
+            recipe[14].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/Sprites/hotbar_ironPickaxe.png"));
+            recipe[14].name = "Iron Pickaxe";
+            recipe[14].craftedItem = new Item(itemCatalog.getItem(27));
+            recipe[14].itemDescription = "Used to mine rocks";
+            recipe[14].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(6),2));
+            recipe[14].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(25),3));
+            recipe[14].amount = 1;
+
+            recipe[15] = new ItemRecipe();
+            recipe[15].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayIronSword.png"));
+            recipe[15].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/Sprites/hotbar_ironSword.png"));
+            recipe[15].name = "Iron Sword";
+            recipe[15].craftedItem = new Item(itemCatalog.getItem(26));
+            recipe[15].itemDescription = "Used in combat";
+            recipe[15].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(6),1));
+            recipe[15].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(25),2));
+            recipe[15].amount = 1;
+
+            recipe[16] = new ItemRecipe();
+            recipe[16].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayIronAxe.png"));
+            recipe[16].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/Sprites/hotbar_ironAxe.png"));
+            recipe[16].name = "Iron axe";
+            recipe[16].craftedItem = new Item(itemCatalog.getItem(28));
+            recipe[16].itemDescription = "Used in woodcutting";
+            recipe[16].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(6),2));
+            recipe[16].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(25),3));
+            recipe[16].amount = 1;
+
+            recipe[17] = new ItemRecipe();
+            recipe[17].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayIronHoe.png"));
+            recipe[17].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/Sprites/hotbar_ironHoe.png"));
+            recipe[17].name = "Iron hoe";
+            recipe[17].craftedItem = new Item(itemCatalog.getItem(29));
+            recipe[17].itemDescription = "Used in tilling";
+            recipe[17].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(6),2));
+            recipe[17].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(25),2));
+            recipe[17].amount = 1;
+
+            recipe[18] = new ItemRecipe();
+            recipe[18].grayedSprite = ImageIO.read(getClass().getResourceAsStream("/assets/CraftingSprites/grayIronShovel.png"));
+            recipe[18].sprite = ImageIO.read(getClass().getResourceAsStream("/assets/Sprites/hotbar_ironShovel.png"));
+            recipe[18].name = "Iron shovel";
+            recipe[18].craftedItem = new Item(itemCatalog.getItem(30));
+            recipe[18].itemDescription = "Used in digging";
+            recipe[18].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(6),2));
+            recipe[18].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(25),1));
+            recipe[18].amount = 1;
 
         } catch (Exception e) {
             e.printStackTrace();

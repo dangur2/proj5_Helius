@@ -89,9 +89,9 @@ public class TileManager {
         return tc.isWaterTile(getTileNum(x, y));
     }
 
-    public boolean isSolid(double worldX, double worldY) {
+    public boolean isSolid(double worldX, double worldY) { //kolla om bron disablear hitbox för t.ex. furniture
         //kollar bounds åt spelaren, sålänge den inte överskrider världstorleken
-        if (worldX < 0 || worldY < 0 || worldX >= gp.worldSizeX || worldY >= gp.worldSizeY) {
+        if (worldX < 0 || worldY < 0 || worldX >= mapCol * gp.tileSize || worldY >= mapRow * gp.tileSize) {
             return true;
         }
         if (isBridge((int)worldX / gp.tileSize, (int) worldY / gp.tileSize)) {
@@ -121,8 +121,8 @@ public class TileManager {
     public Point findFreePosition() {
         int worldPadding = 5;
         for (int i = 0; i < 500; i++) {
-            int x = random.nextInt(worldPadding, gp.worldCol - worldPadding) * gp.tileSize;
-            int y = random.nextInt(worldPadding, gp.worldRow - worldPadding) * gp.tileSize;
+            int x = random.nextInt(worldPadding, mapCol - worldPadding) * gp.tileSize;
+            int y = random.nextInt(worldPadding, mapRow - worldPadding) * gp.tileSize;
             if (!(isSolid(x, y))) {
                 return new Point(x, y);
             }
@@ -138,8 +138,8 @@ public class TileManager {
         return false;
     }
     public void smoothMap() {
-        int[][] tilesToSwap = new int[gp.worldCol][gp.worldRow];
-        int[][] tilesToSmooth = new int[gp.worldCol][gp.worldRow];
+        int[][] tilesToSwap = new int[mapCol][mapRow];
+        int[][] tilesToSmooth = new int[mapCol][mapRow];
         ArrayList<TileSmoothing> smoothingTiles = new ArrayList<>();
         smoothingTiles.add(new TileSmoothing(1, 3,new int[]{3},24,23,21,22,25,26,27,28));
         smoothingTiles.add(new TileSmoothing(0, 3,new int[]{3},33,34,35,36,38,37,39,40));

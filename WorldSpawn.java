@@ -13,6 +13,7 @@ public class WorldSpawn {
     private final RandomSpawnCatalog randomSpawnCatalog;
     private final FurnitureCatalog furnitureCatalog;
     private final StructureCatalog structureCatalog;
+    private final MobCatalog mobCatalog;
     private final TileManager tm;
     private final Random r = new Random();
     private final ArrayList<PlacedItem> groundItemsSpawn = new ArrayList<>();
@@ -20,6 +21,7 @@ public class WorldSpawn {
     private final HashMap<Point, PlacedResource> groundResourceSpawn = new HashMap<>();
     private final HashMap<Point, PlacedFurniture> placedFurniture = new HashMap<>();
     private final HashMap<Point, PlacedStructure> placedStructure = new HashMap<>();
+    private final HashMap<Point, PlacedMob> spawnedMob = new HashMap<>();
     private PlacedFurniture selectedFurniture;
     private final GamePanel gp;
     private final Player player;
@@ -34,6 +36,7 @@ public class WorldSpawn {
         this.randomSpawnCatalog = new RandomSpawnCatalog(itemCatalog);
         this.furnitureCatalog = new FurnitureCatalog(itemCatalog);
         this.furnaceRecipeCatalog = new FurnaceRecipeCatalog(itemCatalog);
+        this.mobCatalog = new MobCatalog(itemCatalog);
         this.player = player;
         this.levelManager = levelManager;
     }
@@ -42,12 +45,16 @@ public class WorldSpawn {
         for (Point i : placedFurniture.keySet()) {
             placedFurniture.get(i).tick(dt);
         }
+        for (Point i : spawnedMob.keySet()) {
+            spawnedMob.get(i).update(player.x, player.y, player);
+        }
     }
 
-    public void generateSpawns(List<Integer> resourceTypes, List<Integer> itemTypes) {
+    public void generateSpawns(List<Integer> resourceTypes, List<Integer> itemTypes, List<Integer> mobType, int resourceAmount, int itemAmount, int mobAmount) {
         generateCaveSpawn(1);
-        generateItemsSpawns(50, itemTypes);
-        generateResourceSpawns(40, resourceTypes);
+        generateItemsSpawns(itemAmount, itemTypes);
+        generateResourceSpawns(resourceAmount, resourceTypes);
+        generateMobSpawns(mobAmount, mobType);
     }
 
     public void Interact(int targetCol, int targetRow, Item selectedItem) {
@@ -84,9 +91,13 @@ public class WorldSpawn {
         return false;
     }
 
-    private Point findSpawnPosition(ArrayList<Integer> spawnableTiles) {
+    private Point findSpawnPosition(ArrayList<Integer> spawnableTiles) { //fixa kolla hela resourcens bredd
         for (int i = 0; i < 500; i++) {
             Point spawn = tm.findFreePosition();
+            if (spawn == null) {
+                System.out.println("spawn pos null");
+                return null;
+            }
             Tile selectedTile = tm.getTileNum((int) spawn.getX() / 32, (int) spawn.getY() / 32);
             if (!isOccupied((int) spawn.getX(), (int) spawn.getY()) && tm.canResourceSpawn(spawnableTiles, selectedTile)) {
                 return spawn;
@@ -127,10 +138,27 @@ public class WorldSpawn {
         return false;
     }
 
+    private void generateMobSpawns(int amount, List<Integer> mobTypes) {
+        for (int i = 0; i < amount; i++) {
+            EntityMob mob = mobCatalog.getMob(mobTypes.get(r.nextInt(0,mobTypes.size())));
+            Point currPoint = findSpawnPosition(mob.spawnableTiles);
+            if (currPoint == null) {
+                System.out.println("no pos");
+                continue;
+            }
+            PlacedMob groundResource = new PlacedMob(mob, currPoint);
+            spawnedMob.put(currPoint, groundResource);
+        }
+    }
+
     private void generateResourceSpawns(int amount, List<Integer> resourceTypes) {
         for (int i = 0; i < amount; i++) {
-            ResourceType resource = resourceCatalog.getResource(r.nextInt(0, resourceTypes.size()));
+            ResourceType resource = resourceCatalog.getResource(resourceTypes.get(r.nextInt(0,resourceTypes.size())));
             Point currPoint = findSpawnPosition(resource.spawnableTiles);
+            if (currPoint == null) {
+                System.out.println("no pos for "+resource.name);
+                continue;
+            }
             PlacedResource groundResource = new PlacedResource(resource, currPoint);
             groundResourceSpawn.put(currPoint, groundResource);
             tm.setIsBlocked(groundResource.getCollArea());
@@ -139,9 +167,9 @@ public class WorldSpawn {
 
     private void generateItemsSpawns(int amount, List<Integer> itemTypes) {
         ArrayList<Integer> spawnableTiles = new ArrayList<>();
-        spawnableTiles.addAll(List.of(0, 4));
+        spawnableTiles.addAll(List.of(0,4,50));
         for (int i = 0; i < amount; i++) {
-            Item item = randomSpawnCatalog.getItem(r.nextInt(0,itemTypes.size()));
+            Item item = randomSpawnCatalog.getItem(itemTypes.get(r.nextInt(0,itemTypes.size())));
             Point currPoint = findSpawnPosition(spawnableTiles);
             PlacedItem itemSpawn = new PlacedItem(item, currPoint);
             groundItemsSpawn.add(itemSpawn);
@@ -153,7 +181,6 @@ public class WorldSpawn {
             StructureType structure = structureCatalog.getStructure(0);
             Point currPoint = findSpawnPosition(structure.spawnableTiles);
             if (currPoint == null) {
-                System.out.println("couldnt spawn, point null");
                 continue;
             }
             System.out.println(currPoint);
@@ -161,6 +188,22 @@ public class WorldSpawn {
             placedStructure.put(currPoint, structureSpawn);
             tm.setIsBlocked(structureSpawn.getCollArea());
         }
+    }
+    public boolean swordAttack(int targetCol, int targetRow, int dmg) {
+        Rectangle hitTile = new Rectangle(targetCol * gp.tileSize, targetRow * gp.tileSize, gp.tileSize, gp.tileSize);
+        for (Point i : spawnedMob.keySet()) {
+            if (hitTile.intersects(spawnedMob.get(i).getCollArea())) {
+                System.out.println(spawnedMob.get(i).getHealth());
+                spawnedMob.get(i).takeDamage(dmg);
+                if(spawnedMob.get(i).getHealth() < 1){
+                    //deathSound
+                    //dropItem
+                    spawnedMob.remove(i);
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean hitResource(int targetCol, int targetRow, ItemType playerTool, int toolDamage) {
@@ -233,7 +276,6 @@ public class WorldSpawn {
                 return true;
             }
         }
-        System.out.println(tm.getMapTileNum((int) player.getX()/gp.tileSize, (int)player.getY()/gp.tileSize));
         if (levelManager.getCurrLevel() == LevelType.CAVE && levelManager.getCurrTileManager().getMapTileNum((int) player.getX()/gp.tileSize, (int)player.getY()/gp.tileSize) == 55 || levelManager.getCurrTileManager().getMapTileNum((int) player.getX()/gp.tileSize, (int)player.getY()/gp.tileSize) == 57) {
             levelManager.changeLevel(LevelType.OVERWORLD, player);
             return true;
@@ -259,7 +301,9 @@ public class WorldSpawn {
     public HashMap<Point, PlacedStructure> getPlacedStructures() {
         return placedStructure;
     }
-
+    public HashMap<Point, PlacedMob> getSpawnedMob() {
+        return spawnedMob;
+    }
     public void draw(Graphics2D g2, Camera camera) {
         for (PlacedItem i : resourceDrop) {
             g2.drawImage(i.getItem().getHeldIcon(), (int) i.getBounds().getX() - (int) camera.getTx(), (int) i.getBounds().getY() - (int) camera.getTy(), null);
@@ -268,4 +312,6 @@ public class WorldSpawn {
             g2.drawImage(i.getItem().getHeldIcon(), (int) i.getBounds().getX() - (int) camera.getTx(), (int) i.getBounds().getY() - (int) camera.getTy(), null);
         }
     }
+
+    
 }

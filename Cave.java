@@ -8,20 +8,17 @@ import java.util.List;
 import java.util.Random;
 
 public class Cave implements Level{
-    private final GamePanel gamePanel;
     private final TileManager tileManager;
     private final Random random;
     private final WorldSpawn worldSpawn;
-    private final LevelManager levelManager;
 
     public Cave(GamePanel gamePanel, LevelManager levelManager, Random random, ItemCatalog itemCatalog, Player player){
-        this.gamePanel = gamePanel;
         this.tileManager = new TileManager(gamePanel, null);
         this.worldSpawn = new WorldSpawn(tileManager, gamePanel, itemCatalog, player, levelManager);
         this.random = random;
-        this.levelManager = levelManager;
         
         loadMap();
+        worldSpawn.generateSpawns(List.of(7), List.of(7),List.of(0), 10, 30, 1);
     }
 
     private void loadMap() {
@@ -62,15 +59,17 @@ public class Cave implements Level{
                 if ((tileManager.getMapTileNum(j, i) == 50) && !tileManager.IsBlocked(j, i)) {
                     if (random.nextInt(15) == 0) {
                         if (random.nextInt(25) == 0) {
-                            // tileManager.setDecorationTileNum(j, i, 10); //poppy
+                            tileManager.setDecorationTileNum(j, i, 58); 
                         }
                     }
                 }
-
-                if (tileManager.getMapTileNum(j, i) == 4 && !tileManager.IsBlocked(j, i)) {
+                if (tileManager.getMapTileNum(j, i) == 56 && !tileManager.IsBlocked(j, i)) {
                     if (random.nextInt(15) == 0) {
-                        if (random.nextInt(15) == 0) {
-                            // tileManager.setDecorationTileNum(j, i, 30);
+                        if (random.nextInt(25) == 0) {
+                            tileManager.setDecorationTileNum(j, i, 29);
+                        }
+                        if (random.nextInt(30) == 0) {
+                            tileManager.setDecorationTileNum(j, i, 54);
                         }
                     }
                 }

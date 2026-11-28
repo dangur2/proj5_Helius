@@ -4,7 +4,7 @@ public class ItemCatalog {
     private final Item[] item;
 
     public ItemCatalog() {
-        item = new Item[24];
+        item = new Item[31];
         loadItems();
     }
 
@@ -34,6 +34,13 @@ public class ItemCatalog {
             item[21] = new Item("Copper hoe", ItemType.HOE, "/assets/Sprites/hotbar_copperHoe.png", "/assets/Sprites/held_copperHoe.png", 1, 0, 2);
             item[22] = new Item("Copper shovel", ItemType.SHOVEL, "/assets/Sprites/hotbar_copperShovel.png", "/assets/Sprites/held_copperShovel.png", 1, 0, 2);
             item[23] = new Item("Bridge", ItemType.FURNITURE, "/assets/CraftingSprites/bridge.png", "/assets/Resource/bridge_floor.png", 1, 0, 1);
+            item[24] = new Item("Iron nugget", ItemType.MATERIAL, "/assets/Resource/ironOre.png", "/assets/Resource/ironOre_floor.png", 1, 0, 1);
+            item[25] = new Item("Iron bar", ItemType.MATERIAL, "/assets/Resource/ironBar.png", "/assets/Resource/ironBar.png", 1, 0, 1);
+            item[26] = new Item("Iron sword", ItemType.SWORD, "/assets/Sprites/hotbar_ironSword.png", "/assets/Sprites/held_ironSword.png", 1, 0, 8);
+            item[27] = new Item("Iron pickaxe", ItemType.PICKAXE, "/assets/Sprites/hotbar_ironPickaxe.png", "/assets/Sprites/held_ironPickaxe.png", 1, 0, 4);
+            item[28] = new Item("Iron axe", ItemType.AXE, "/assets/Sprites/hotbar_ironAxe.png", "/assets/Sprites/held_ironAxe.png", 1, 0, 4);
+            item[29] = new Item("Iron hoe", ItemType.HOE, "/assets/Sprites/hotbar_ironHoe.png", "/assets/Sprites/held_ironHoe.png", 1, 0, 4);
+            item[30] = new Item("Iron shovel", ItemType.SHOVEL, "/assets/Sprites/hotbar_ironShovel.png", "/assets/Sprites/held_ironShovel.png", 1, 0, 4);
         } catch (Exception e) {
         }
     }

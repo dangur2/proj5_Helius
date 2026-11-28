@@ -65,6 +65,9 @@ public class GamePanel extends JPanel implements ClickListener {
         for (Point i : currWorldSpawn.getPlacedStructures().keySet()) {
             newySort.add(new RenderObjects((int) i.getY()+(int)currWorldSpawn.getPlacedStructures().get(i).getYSort(), i, currWorldSpawn.getPlacedStructures().get(i)));
         }
+        for (Point i : currWorldSpawn.getSpawnedMob().keySet()) {
+            newySort.add(new RenderObjects((int) i.getY()+(int)currWorldSpawn.getSpawnedMob().get(i).getYSort(), i, currWorldSpawn.getSpawnedMob().get(i)));
+        }
         newySort.add(new RenderObjects((int) player.getY()+player.getPlayerY(), null, player));
         newySort.sort(Comparator.comparingInt(r -> r.getY()));
         ySort = newySort;
@@ -87,6 +90,8 @@ public class GamePanel extends JPanel implements ClickListener {
                 g2.drawImage(resource.getResource().image, (int) resource.getSpriteX() - (int)camera.getTx(), (int) i.getLocation().getY() - (int) camera.getTy(), null);
             } else if (i.getObject() instanceof PlacedStructure structure){
                 g2.drawImage(structure.getStructure().sprite, (int) structure.getSpriteX() - (int)camera.getTx(), (int) i.getLocation().getY() - (int) camera.getTy(), null);
+            } else if (i.getObject() instanceof PlacedMob mob){
+                mob.draw(g2, camera);
             }
         });
         if (!inventoryViewManager.currentlyDrawing()) {

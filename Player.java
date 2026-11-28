@@ -23,6 +23,8 @@ public class Player extends Entity {
     private double attImageRot;
     private Item selectedItem;
     private Point handPoint, toolPoint;
+    private final int dmgCooldown = 1000;
+    private long lastDmg = 0;
 
     public Player(GamePanel gp) {
         this.gp = gp;
@@ -37,6 +39,14 @@ public class Player extends Entity {
         this.currHealth += x;
         if (currHealth > maxHealth) {
             currHealth = maxHealth;
+        }
+    }
+    public void decreaseHealth(int x){
+        this.currHealth -= x;
+        if (currHealth < 1) {
+            currHealth = 0;
+            System.out.println("du dog");
+            //fixa deathstate
         }
     }
 
@@ -166,6 +176,10 @@ public class Player extends Entity {
             case SWORD -> {
                 attacking = true;
                 gp.playSound(SoundEffect.SWORD);
+                if (currStamina > 0) {
+                    hit = ws.swordAttack(targetCol, targetRow, selectedItem.getDmg());
+                }
+                
             }
             case FURNITURE -> {
                 if (selectedItem.getItemName().equals("Bridge")) {
@@ -217,8 +231,8 @@ public class Player extends Entity {
         y = posY;
     }
     public void savePosition(){
-        oldX = x;
-        oldY = y+32;
+        oldX = x+16;
+        oldY = y+16;
     }
     public void returnPosition(){
         x = oldX;
@@ -502,6 +516,14 @@ public class Player extends Entity {
 
     public double getY() {
         return y;
+    }
+
+    public void takeDamage(int damage) {
+        long currTime = System.currentTimeMillis();
+        if (currTime - lastDmg >= dmgCooldown) {
+            decreaseHealth(damage);
+            lastDmg = currTime;
+        }
     }
 
 }

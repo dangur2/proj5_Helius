@@ -11,7 +11,7 @@ public class ResourceCatalog {
     private final ItemCatalog itemCatalog;
 
     public ResourceCatalog(ItemCatalog itemCatalog) {
-        resource = new ResourceType[7];
+        resource = new ResourceType[8];
         this.itemCatalog = itemCatalog;
         loadGroundResources();
     }
@@ -32,7 +32,7 @@ public class ResourceCatalog {
             resource[1] = new ResourceType();
             resource[1].name = "copper rock";
             resource[1].drop = new Item(itemCatalog.getItem(9));
-            resource[1].dropAmount = r.nextInt(1,3);
+            resource[1].dropAmount = r.nextInt(2,5);
             resource[1].health = 15;
             resource[1].image = ImageIO.read(getClass().getResourceAsStream("/assets/GroundResource/copper_resource.png"));
             resource[1].requiredTool = ItemType.PICKAXE;
@@ -52,7 +52,7 @@ public class ResourceCatalog {
             resource[2].spawnableTiles.addAll(List.of(0,18,17,16));
 
             resource[3] = new ResourceType();
-            resource[3].name = "rock";
+            resource[3].name = "rock2";
             resource[3].drop = new Item(itemCatalog.getItem(7));
             resource[3].dropAmount = r.nextInt(1,5);
             resource[3].health = 10;
@@ -94,6 +94,17 @@ public class ResourceCatalog {
             resource[6].ySortOffset = 102;
             resource[6].collArea = new Rectangle(5,101,22,15);
             resource[6].spawnableTiles.addAll(List.of(0,4,18,17,16));
+
+            resource[7] = new ResourceType();
+            resource[7].name = "iron rock";
+            resource[7].drop = new Item(itemCatalog.getItem(24));
+            resource[7].dropAmount = r.nextInt(2,5);
+            resource[7].health = 20;
+            resource[7].image = ImageIO.read(getClass().getResourceAsStream("/assets/GroundResource/iron_resource.png"));
+            resource[7].requiredTool = ItemType.PICKAXE;
+            resource[7].ySortOffset = 22;
+            resource[7].collArea = new Rectangle(2,21,28,8);
+            resource[7].spawnableTiles.addAll(List.of(50));
 
         } catch (Exception e) {
             e.printStackTrace();
