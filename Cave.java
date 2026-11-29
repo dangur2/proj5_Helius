@@ -22,7 +22,7 @@ public class Cave implements Level{
     }
 
     private void loadMap() {
-        try (InputStream is = getClass().getResourceAsStream("/Assets/Maps/caveMap.txt");) {
+        try (InputStream is = getClass().getResourceAsStream("/assets/Maps/caveMap.txt");) {
             if (is == null) {
                 System.out.println("map null");
             }

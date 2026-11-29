@@ -15,8 +15,8 @@ public class MobCatalog {
         try {
             mob[0] = new EntityMob();
             mob[0].collArea = new Rectangle(4,3,46,16);
-            mob[0].damage = 5;
-            mob[0].health = 40;
+            mob[0].damage = 7;
+            mob[0].health = 50;
             mob[0].height = 21;
             mob[0].speed = 2;
             mob[0].width = 51;

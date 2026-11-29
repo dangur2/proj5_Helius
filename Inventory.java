@@ -5,8 +5,7 @@ public class Inventory {
 
     public Inventory(Item[] inventory) {
         this.inventory = inventory;
-        generateStarterItems();
-
+        // generateStarterItems();
     }
 
     private void generateStarterItems() {

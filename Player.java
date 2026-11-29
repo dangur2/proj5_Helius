@@ -25,7 +25,7 @@ public class Player extends Entity {
     private Point handPoint, toolPoint;
     private final int dmgCooldown = 1000;
     private long lastDmg = 0;
-    private GameEngine gameEngine;
+    private final GameEngine gameEngine;
 
     public Player(GamePanel gp, GameEngine gameEngine) {
         this.gp = gp;
@@ -231,7 +231,7 @@ public class Player extends Entity {
         y = posY;
     }
     public void savePosition(){
-        oldX = x+16;
+        oldX = x+8;
         oldY = y+16;
     }
     public void returnPosition(){
@@ -254,10 +254,10 @@ public class Player extends Entity {
             left2 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_leftWalk2.png"));
             left3 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_leftWalk3.png"));
             left4 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_leftWalk4.png"));
-            right1 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_rightWalk1.png"));
-            right2 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_rightWalk2.png"));
-            right3 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_rightWalk3.png"));
-            right4 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_rightWalk4.png"));
+            right1 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_RightWalk1.png"));
+            right2 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_RightWalk2.png"));
+            right3 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_RightWalk3.png"));
+            right4 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_RightWalk4.png"));
             idle1 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_idle1.png"));
             idle2 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_idle2.png"));
             idle3 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/char_idle3.png"));
