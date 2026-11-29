@@ -22,7 +22,7 @@ public class LevelManager {
     public void changeLevel(LevelType level, Player player) {
         if (level == LevelType.CAVE) {
             player.savePosition();
-            player.setPosition(22 * gamePanel.tileSize, 33 * gamePanel.tileSize);
+            player.setPosition(19 * gamePanel.tileSize, 22 * gamePanel.tileSize);
             camera.setWorldSize(cave.getCurrTileManager().getWorldSizeX()*gamePanel.tileSize, cave.getCurrTileManager().getWorldSizeY()*gamePanel.tileSize);
         }
         if (level == LevelType.OVERWORLD) {

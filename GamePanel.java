@@ -33,19 +33,22 @@ public class GamePanel extends JPanel implements ClickListener {
     private final LevelManager levelManager;
     private volatile ArrayList<RenderObjects> ySort = new ArrayList<>();
     private TileManager currTileManager;
+    private final LoseMenuView loseMenuView;
 
     public GamePanel(MapType mapType, MouseHandler mh, GameEngine ge) {
+        this.gameEngine = ge;
+        this.mouseHandler = mh;
+
         this.itemCatalog = new ItemCatalog();
-        this.player = new Player(this);
+        this.player = new Player(this,ge);
         this.camera = new Camera(worldSizeX, worldSizeY, screenSizeX, screenSizeY);
         this.playerHealthView = new PlayerHealthView();
         this.hudView = new HudView(player, this);
-        this.gameEngine = ge;
         this.pauseMenu = new PauseMenuView(ge);
-        this.mouseHandler = mh;
         this.inventoryViewManager = new InventoryViewManager(player.getInventory(), itemCatalog);
         this.kh = new KeyHandler(ge, hudView, inventoryViewManager);
         this.levelManager = new LevelManager(this, mapType, itemCatalog, player, camera);
+        this.loseMenuView = new LoseMenuView(ge);
         
         this.addKeyListener(kh);
         this.addMouseListener(mh);
@@ -104,6 +107,9 @@ public class GamePanel extends JPanel implements ClickListener {
         if (gameEngine.getState() == GameState.PAUSE) {
             pauseMenu.draw(g2);
         }
+        if (gameEngine.getState() == GameState.LOSE) {
+            loseMenuView.draw(g2);
+        }
     }
 
     public void tick(double dt) {
@@ -127,6 +133,9 @@ public class GamePanel extends JPanel implements ClickListener {
     public void isPaused() {
         repaint();
     }
+    public void isDead(){
+        repaint();
+    }
 
     @Override
     public void OnLeftClick(int x, int y) {
@@ -143,6 +152,7 @@ public class GamePanel extends JPanel implements ClickListener {
                 pauseMenu.LeftClick(x, y);
             }
             case GameState.LOSE -> {
+                loseMenuView.LeftClick(x, y);
             }
             case GameState.MENU -> {
             }
@@ -164,7 +174,6 @@ public class GamePanel extends JPanel implements ClickListener {
                 }
             }
             case GameState.PAUSE -> {
-
             }
             case GameState.LOSE -> {
             }

@@ -1,5 +1,4 @@
 
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -14,7 +13,7 @@ public class PlacedMob {
     private final Rectangle collArea;
     private int animationCounter;
     private int spriteNum;
-    private int x,y;
+    private double x,y;
     private EntityMob.AI mobState;
     private EntityMob.direction moveDir;
 
@@ -109,12 +108,9 @@ public class PlacedMob {
     private void chase(double dx, double dy, double distance) {
         if (distance > 0) {
             x += (dx / distance) * mob.speed;
-            System.out.println(x);
-            collArea.x += (dx / distance) * mob.speed;
+            collArea.x = (int) x;
             y += (dy / distance) * mob.speed;
-            System.out.println("player y");
-            System.out.println("y movement "+(dy / distance) * mob.speed);
-            collArea.y += (dy / distance) * mob.speed;
+            collArea.y = (int) y;
         }
     }
 
@@ -171,7 +167,7 @@ public class PlacedMob {
         int mobX = (int) (x - camera.getTx());
         int mobY = (int) (y - camera.getTy());
         g2.drawImage(image, mobX, mobY, mob.width, mob.height, null);
-        g2.setColor(Color.red);
-        g2.drawRect(collArea.x - (int) camera.getTx(), collArea.y - (int) camera.getTy(), (int) collArea.getWidth(), (int) collArea.getHeight());
+        // g2.setColor(Color.red);
+        // g2.drawRect(collArea.x - (int)camera.getTx(), collArea.y - (int) camera.getTy(), collArea.width, collArea.height);
     }
 }

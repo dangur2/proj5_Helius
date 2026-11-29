@@ -8,5 +8,7 @@ public enum SoundEffect {
     SHOVEL,
     HOE,
     AXE,
-    RESOURCEBREAK
+    RESOURCEBREAK,
+    MOBHURT,
+    PLAYERHURT
 }

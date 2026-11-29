@@ -46,7 +46,10 @@ public class GameEngine implements Runnable {
                 mh.setActive(gp);
             }
             case PAUSE -> {}
-            case LOSE -> {}
+            case LOSE -> {
+                showPanel(gp);
+                mh.setActive(gp);
+            }
         }
         this.currState = newState;
     }
@@ -92,6 +95,7 @@ public class GameEngine implements Runnable {
                         gp.tick(dt);
                     }
                     case LOSE -> {
+                        gp.isDead();
                     }
                     case MENU -> {
                     }

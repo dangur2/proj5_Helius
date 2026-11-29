@@ -25,9 +25,11 @@ public class Player extends Entity {
     private Point handPoint, toolPoint;
     private final int dmgCooldown = 1000;
     private long lastDmg = 0;
+    private GameEngine gameEngine;
 
-    public Player(GamePanel gp) {
+    public Player(GamePanel gp, GameEngine gameEngine) {
         this.gp = gp;
+        this.gameEngine = gameEngine;
         this.currHealth = 100;
         this.currStamina = 100;
         collArea = new Rectangle(10, 25, 12, 7);
@@ -45,7 +47,7 @@ public class Player extends Entity {
         this.currHealth -= x;
         if (currHealth < 1) {
             currHealth = 0;
-            System.out.println("du dog");
+            gameEngine.setCurrentState(GameState.LOSE);
             //fixa deathstate
         }
     }
@@ -171,7 +173,6 @@ public class Player extends Entity {
                     }
                     harvesting = true;
                 }
-
             }
             case SWORD -> {
                 attacking = true;
@@ -179,7 +180,6 @@ public class Player extends Entity {
                 if (currStamina > 0) {
                     hit = ws.swordAttack(targetCol, targetRow, selectedItem.getDmg());
                 }
-                
             }
             case FURNITURE -> {
                 if (selectedItem.getItemName().equals("Bridge")) {
@@ -220,7 +220,7 @@ public class Player extends Entity {
 
     public void setStartingValues(TileManager currTileManager) {
         Point spawnPoint = currTileManager.findFreePosition();
-        speed = 950; //150 default
+        speed = 150; //150 default
         x = spawnPoint.x;
         y = spawnPoint.y;
         playerCollision = true;
@@ -521,6 +521,7 @@ public class Player extends Entity {
     public void takeDamage(int damage) {
         long currTime = System.currentTimeMillis();
         if (currTime - lastDmg >= dmgCooldown) {
+            gp.playSound(SoundEffect.PLAYERHURT);
             decreaseHealth(damage);
             lastDmg = currTime;
         }

@@ -24,6 +24,8 @@ public class Sound {
         soundEffects.put(SoundEffect.PICKAXE, createClip("/assets/Sound/pickaxe.wav"));
         soundEffects.put(SoundEffect.HOE, createClip("/assets/Sound/hoe.wav"));
         soundEffects.put(SoundEffect.RESOURCEBREAK, createClip("/assets/Sound/resourcebreak.wav"));
+        soundEffects.put(SoundEffect.MOBHURT, createClip("/assets/Sound/mobHurt.wav"));
+        soundEffects.put(SoundEffect.PLAYERHURT, createClip("/assets/Sound/playerHurt.wav"));
     }
 
     private Clip createClip(String filePath) {

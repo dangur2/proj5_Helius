@@ -18,7 +18,7 @@ public class MobCatalog {
             mob[0].damage = 5;
             mob[0].health = 40;
             mob[0].height = 21;
-            mob[0].speed = 1;
+            mob[0].speed = 2;
             mob[0].width = 51;
             mob[0].left1 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/hog_left1.png"));
             mob[0].left2 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/hog_left2.png"));

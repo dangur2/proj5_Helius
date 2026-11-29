@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EntityMob {
-    public int x,y;
+    public double x,y;
     public Rectangle collArea;
     public int speed;
     public int damage, aggroRange, attackRange;

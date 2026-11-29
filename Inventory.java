@@ -91,7 +91,6 @@ public class Inventory {
                         inventory[x] = null;
                     }
                     return heal;
-
                 }
                 case ItemType.SWORD -> {
                     return inventory[x].getDmg();

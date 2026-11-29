@@ -1,30 +1,62 @@
-
+import java.util.List;
 
 public class RandomSpawnCatalog{
 
-    private final Item[] groundItems;
+    private final ItemSpawn[] groundItems;
     private final ItemCatalog itemCatalog;
     
     public RandomSpawnCatalog(ItemCatalog itemCatalog){
-        groundItems = new Item[8];
+        groundItems = new ItemSpawn[8];
         this.itemCatalog = itemCatalog;
         loadGroundItems();
     }
 
     private void loadGroundItems() {
         try {
-            groundItems[0] = new Item(itemCatalog.getItem(0));
-            groundItems[1] = new Item(itemCatalog.getItem(1));
-            groundItems[2] = new Item(itemCatalog.getItem(2));
-            groundItems[3] = new Item(itemCatalog.getItem(3));
-            groundItems[4] = new Item(itemCatalog.getItem(4));
-            groundItems[5] = new Item(itemCatalog.getItem(5));
-            groundItems[6] = new Item(itemCatalog.getItem(6));
-            groundItems[7] = new Item(itemCatalog.getItem(7));
+            groundItems[0] = new ItemSpawn();
+            groundItems[0].item = itemCatalog.getItem(0);
+            groundItems[0].spawnWeigth = 10;
+            groundItems[0].spawnableTiles.addAll(List.of(0,4));
+
+            groundItems[1] = new ItemSpawn();
+            groundItems[1].item = itemCatalog.getItem(1);
+            groundItems[1].spawnWeigth = 10;
+            groundItems[1].spawnableTiles.addAll(List.of(0,4));
+
+            groundItems[2] = new ItemSpawn();
+            groundItems[2].item = itemCatalog.getItem(2);
+            groundItems[2].spawnWeigth = 10;
+            groundItems[2].spawnableTiles.addAll(List.of(0,4));
+
+            groundItems[3] = new ItemSpawn();
+            groundItems[3].item = itemCatalog.getItem(3);
+            groundItems[3].spawnWeigth = 10;
+            groundItems[3].spawnableTiles.addAll(List.of(0,4));
+
+            groundItems[4] = new ItemSpawn();
+            groundItems[4].item = itemCatalog.getItem(4);
+            groundItems[4].spawnWeigth = 10;
+            groundItems[4].spawnableTiles.addAll(List.of(0,4));
+
+            groundItems[5] = new ItemSpawn();
+            groundItems[5].item = itemCatalog.getItem(5);
+            groundItems[5].spawnWeigth = 10;
+            groundItems[5].spawnableTiles.addAll(List.of(0,4));
+
+            groundItems[6] = new ItemSpawn();
+            groundItems[6].item = itemCatalog.getItem(6);
+            groundItems[6].spawnWeigth = 45;
+            groundItems[6].spawnableTiles.addAll(List.of(0,4));
+
+            groundItems[7] = new ItemSpawn();
+            groundItems[7].item = itemCatalog.getItem(7);
+            groundItems[7].spawnWeigth = 45;
+            groundItems[7].spawnableTiles.addAll(List.of(0,4,50));
+
         } catch (Exception e) {}
     }
 
-    public Item getItem(int x){
+    public ItemSpawn getItem(int x){
         return groundItems[x];
     }
     public int getSize(){
