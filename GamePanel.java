@@ -142,7 +142,7 @@ public class GamePanel extends JPanel implements ClickListener {
         switch (gameEngine.getState()) {
             case GameState.PLAYING -> {
                 if (inventoryViewManager.currentlyDrawing()) {
-                    inventoryViewManager.LeftClick(x, y);
+                    inventoryViewManager.LeftClick();
                 } else {
                     hudView.LeftClick(x, y);
                     player.LeftClick(x, y, hudView.getSelectedSlot(), hudView.getSlots(), currWorldSpawn, currTileManager);
@@ -170,7 +170,7 @@ public class GamePanel extends JPanel implements ClickListener {
                         inventoryViewManager.setChest(currWorldSpawn.getChest());
                     }
                 } else {
-                    inventoryViewManager.RightClick(x, y);
+                    inventoryViewManager.RightClick();
                 }
             }
             case GameState.PAUSE -> {

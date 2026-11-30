@@ -27,13 +27,13 @@ public class ChestView {
         loadSprite();
     }
 
-    public void LeftClick(int mouseX, int mouseY, boolean holdingShift) {
+    public void LeftClick(boolean holdingShift) {
         if (holdingShift) {
-            slotInteraction.shiftClick(mouseX, mouseY, chestViewButtons, slotInteraction.getHoverSlot());
+            slotInteraction.shiftClick(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), chestViewButtons, slotInteraction.getHoverSlot());
             return;
         }
-        slotInteraction.LeftClick(mouseX, mouseY, chestViewButtons);
-        if (chest.getExitButton().contains(mouseX,mouseY)) {
+        slotInteraction.LeftClick(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), chestViewButtons);
+        if (chest.getExitButton().contains(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY())) {
             inventoryViewManager.closeChest();
         }
     }
@@ -41,20 +41,20 @@ public class ChestView {
         chest.closeChest();
     }
 
-    public void Hover(int mouseX, int mouseY) {
-        slotInteraction.Hover(mouseX, mouseY, chestViewButtons);
+    public void Hover() {
+        slotInteraction.Hover(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), chestViewButtons);
     }
 
-    public void RightClick(int mouseX, int mouseY) {
-        slotInteraction.RightClick(mouseX, mouseY, chestViewButtons);
+    public void RightClick() {
+        slotInteraction.RightClick(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), chestViewButtons);
     }
 
     public void draw(Graphics2D g2) {
         g2.drawImage(chestBackground, 191, 20, null);
         g2.drawImage(exitButton, (int) chest.getExitButton().getX(), (int) chest.getExitButton().getY(), null);
         slotInteractionView.drawSlots(g2, itemSlot, chestViewButtons);
-        slotInteractionView.drawHoverItem(g2, slotInteraction.getSelectedItem(), slotInteraction.getHoverX(), slotInteraction.getHoverY());
-        slotInteractionView.drawHover(g2, slotInteraction.isDisplayHover(), slotInteraction.getHoverSlot(), leftClickIcon, rightClickIcon, slotInteraction.getHoverX(), slotInteraction.getHoverY(), hoverDisplayX, hoverDisplayY);
+        slotInteractionView.drawHoverItem(g2, inventoryViewManager.getSelectedItem(), slotInteraction.getHoverX(), slotInteraction.getHoverY());
+        slotInteractionView.drawHover(g2, slotInteraction.isDisplayHover(), slotInteraction.getHoverSlot(), leftClickIcon, rightClickIcon, hoverDisplayX, hoverDisplayY);
     }
 
     public void setChest(Chest currChest) {

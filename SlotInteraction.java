@@ -7,10 +7,14 @@ public class SlotInteraction {
 
     private int hoverX, hoverY, hoverSlot, selectedSlot, prevSlot;
     private boolean displayHover, holdingItem;
-    private Item selectedItem, heldItem;
+    private Item heldItem;
     private Inventory inventory;
     private Chest chest;
+    private final InventoryViewManager inventoryViewManager;
 
+    public SlotInteraction(InventoryViewManager inventoryViewManager){
+        this.inventoryViewManager = inventoryViewManager;
+    }
     public void setInventory(Inventory inventory) {
         this.inventory = inventory;
     }
@@ -36,25 +40,25 @@ public class SlotInteraction {
                     if (getItem(selectedSlot) == null) {
                         return;
                     }
-                    selectedItem = getItem(selectedSlot);
+                    inventoryViewManager.setSelectedItem(getItem(selectedSlot));
                     removeItem(prevSlot);
                     holdingItem = true;
                     break;
                 }
                 if (holdingItem) {
                     if (getItem(selectedSlot) == null) { //sätter en tom inventoryslot till den item du håller i
-                        setItem(selectedSlot, selectedItem);
-                        selectedItem = null;
+                        setItem(selectedSlot, inventoryViewManager.getSelectedItem());
+                        inventoryViewManager.removeSelectedItem();
                         holdingItem = false;
                     } else if (getItem(selectedSlot) != null) { //adderar itemstacks, ifall du håller i en item och trycker på samma item i en annan stack
-                        if (getItem(selectedSlot).getItemName().equals(selectedItem.getItemName())) {
-                            getItem(selectedSlot).increaseQuantity(selectedItem.getQuantity());
+                        if (getItem(selectedSlot).getItemName().equals(inventoryViewManager.getSelectedItem().getItemName())) {
+                            getItem(selectedSlot).increaseQuantity(inventoryViewManager.getSelectedItem().getQuantity());
                             holdingItem = false;
-                            selectedItem = null;
+                            inventoryViewManager.removeSelectedItem();
                         } else { //byter items, om du håller i en item och trycker på en annan item
                             heldItem = getItem(selectedSlot);
-                            setItem(selectedSlot, selectedItem);
-                            selectedItem = heldItem;
+                            setItem(selectedSlot, inventoryViewManager.getSelectedItem());
+                            inventoryViewManager.setSelectedItem(heldItem);
                         }
                     }
                 }
@@ -69,18 +73,18 @@ public class SlotInteraction {
                 if (!holdingItem && getItem(selectedSlot) != null) {
                     prevSlot = selectedSlot;
                     if (getItem(selectedSlot)!= null) {
-                        selectedItem = new Item(getItem(selectedSlot));
+                        inventoryViewManager.setSelectedItem(new Item(getItem(selectedSlot)));
                     }
-                    selectedItem.setOneQuantity();
+                    inventoryViewManager.getSelectedItem().setOneQuantity();
                     getItem(prevSlot).decreaseQuantity();
                     if (getItem(prevSlot).getQuantity() < 1) {
                         removeItem(prevSlot);
                     }
                     holdingItem = true;
                 } else {
-                    if (getItem(selectedSlot) != null && getItem(selectedSlot).getItemName().equals(selectedItem.getItemName())) {
+                    if (getItem(selectedSlot) != null && getItem(selectedSlot).getItemName().equals(inventoryViewManager.getSelectedItem().getItemName())) {
                         getItem(prevSlot).decreaseQuantity();
-                        selectedItem.increaseQuantity(1);
+                        inventoryViewManager.getSelectedItem().increaseQuantity(1);
                         if (getItem(prevSlot).getQuantity() < 1) {
                             removeItem(prevSlot);
                         }
@@ -186,20 +190,12 @@ public class SlotInteraction {
         return holdingItem;
     }
 
-    public Item getSelectedItem() {
-        return selectedItem;
-    }
-
     public Item getHeldItem() {
         return heldItem;
     }
 
     public void setHoldingItem(boolean holdingItem) {
         this.holdingItem = holdingItem;
-    }
-
-    public void setSelectedItem(Item selectedItem) {
-        this.selectedItem = selectedItem;
     }
 
 }

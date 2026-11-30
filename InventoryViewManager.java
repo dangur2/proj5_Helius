@@ -24,13 +24,17 @@ public class InventoryViewManager {
     private boolean showInventory = false;
     private Chest currChest;
     private boolean holdingShift = false;
+    private Item selectedItem;
+    private int hoverX, hoverY;
+    private final Inventory inventory;
 
     public InventoryViewManager(Inventory inventory, ItemCatalog itemCatalog) {
-        this.slotInteraction = new SlotInteraction();
-        this.slotInteractionView = new SlotInteractionView();
-        this.inventoryView = new InventoryView(inventory, slotInteraction, slotInteractionView);
+        this.slotInteraction = new SlotInteraction(this);
+        this.slotInteractionView = new SlotInteractionView(this);
+        this.inventoryView = new InventoryView(inventory, slotInteraction, slotInteractionView,this);
         this.craftingView = new CraftingView(inventory, itemCatalog, this, slotInteraction, slotInteractionView);
         this.chestView = new ChestView(inventory, inventoryView.getInventoryButtons(),this, slotInteraction, slotInteractionView);
+        this.inventory = inventory;
 
         loadSprites();
         loadMenuButtons();
@@ -49,12 +53,20 @@ public class InventoryViewManager {
     public void setShiftPressed(boolean shiftPressed){
         holdingShift = shiftPressed;
     }
+    public void setSelectedItem(Item item){
+        selectedItem = item;
+        System.out.println(selectedItem.getItemName());
+    }
+    public void removeSelectedItem(){
+        selectedItem = null;
+    }
+    public Item getSelectedItem(){
+        return selectedItem;
+    }
 
-    public void swapScreen(int mouseX, int mouseY, Item selectedItem) {
+    public void swapScreen() {
         showInventory = true;
         showCrafting = false;
-        inventoryView.setSelectItem(selectedItem);
-        inventoryView.Hover(mouseX, mouseY);
     }
     public void closeChest(){
         showChest = false;
@@ -81,10 +93,10 @@ public class InventoryViewManager {
         return menuButtonsCollision.get(0);
     }
 
-    public void LeftClick(int mouseX, int mouseY) {
+    public void LeftClick() {
         if (!showChest) {
             for (int i = 0; i < menuButtonsCollision.size(); i++) {
-                if (menuButtonsCollision.get(i).contains(new Point(mouseX, mouseY))) {
+                if (menuButtonsCollision.get(i).contains(new Point(hoverX, hoverY))) {
                     switch (i) {
                         case 0 -> {
                             showInventory = true;
@@ -100,38 +112,46 @@ public class InventoryViewManager {
         }
 
         if (showInventory) {
-            inventoryView.LeftClick(mouseX, mouseY, holdingShift);
+            inventoryView.LeftClick(holdingShift);
         }
         if (showCrafting) {
-            craftingView.LeftClick(mouseX, mouseY);
+            craftingView.LeftClick();
         }
         if (showChest) {
-            chestView.LeftClick(mouseX, mouseY, holdingShift);
+            chestView.LeftClick(holdingShift);
         }
     }
 
-    public void RightClick(int mouseX, int mouseY) {
+    public void RightClick() {
         if (showInventory) {
-            inventoryView.RightClick(mouseX, mouseY);
+            inventoryView.RightClick();
         }
         if (showCrafting) {
-            craftingView.RightClick(mouseX, mouseY);
+            craftingView.RightClick();
         }
         if (showChest) {
-            chestView.RightClick(mouseX, mouseY);
+            chestView.RightClick();
         }
         
     }
+    public int getHoverX(){
+        return hoverX;
+    }
+    public int getHoverY(){
+        return hoverY;
+    }
 
     public void Hover(int mouseX, int mouseY) {
+        hoverX = mouseX;
+        hoverY = mouseY;
         if (showInventory) {
-            inventoryView.Hover(mouseX, mouseY);
+            inventoryView.Hover();
         }
         if (showCrafting) {
-            craftingView.Hover(mouseX, mouseY);
+            craftingView.Hover();
         }
         if (showChest) {
-            chestView.Hover(mouseX, mouseY);
+            chestView.Hover();
         }
     }
 

@@ -10,6 +10,10 @@ import java.util.ArrayList;
 public class SlotInteractionView {
     private Inventory inventory;
     private Chest chest;
+    private final InventoryViewManager inventoryViewManager;
+    public SlotInteractionView(InventoryViewManager inventoryViewManager){
+        this.inventoryViewManager = inventoryViewManager;
+    }
 
     public void setInventory(Inventory inventory){
         this.inventory = inventory;
@@ -41,7 +45,7 @@ public class SlotInteractionView {
         }
     }
 
-    public void drawHover(Graphics2D g2, boolean displayHover, int hoverSlot, BufferedImage leftClickIcon, BufferedImage rightClickIcon, int hoverX, int hoverY, int hoverDisplayX, int hoverDisplayY){
+    public void drawHover(Graphics2D g2, boolean displayHover, int hoverSlot, BufferedImage leftClickIcon, BufferedImage rightClickIcon, int hoverDisplayX, int hoverDisplayY){
         if (displayHover) {
             Item item = getItem(hoverSlot);
             if (item == null) {
@@ -66,8 +70,8 @@ public class SlotInteractionView {
             int displayHeight = lineHeight + descHeight + mouseHeight + 10;
             int displayWidth = TextWidth + 20;
 
-            int displayX = hoverX - 25 + hoverDisplayX / 2;
-            int displayY = hoverY - hoverDisplayY + 50;
+            int displayX = inventoryViewManager.getHoverX() - 25 + hoverDisplayX / 2;
+            int displayY = inventoryViewManager.getHoverY() - hoverDisplayY + 50;
             int textPadding = 5;
             //hover background
             g2.setColor(Color.black);
@@ -107,7 +111,7 @@ public class SlotInteractionView {
             g2.drawString("1x", displayX + textPadding + 71, mouseY+15);
         }
     }
-    public void drawCraftingHover(Graphics2D g2, ArrayList<Rectangle> list, boolean displayHover, int hoverX, int hoverY, int hoverSlot, int hoverDisplayX, int hoverDisplayY, ItemRecipe item, BufferedImage highlight){
+    public void drawCraftingHover(Graphics2D g2, ArrayList<Rectangle> list, boolean displayHover, int hoverSlot, int hoverDisplayX, int hoverDisplayY, ItemRecipe item, BufferedImage highlight){
         if (displayHover) {
             if (item == null) {
                 return;
@@ -128,41 +132,41 @@ public class SlotInteractionView {
             textWidth = Math.max(textWidth, requirmentWidth);
             int textHeight = textSize.getHeight();
             g2.setColor(Color.black);
-            g2.fillRoundRect((hoverX - 26 + hoverDisplayX / 2), (hoverY + 80 - hoverDisplayY / 2) - 46, textWidth + 17, (textHeight * 4) + 2, 9, 9);
+            g2.fillRoundRect((inventoryViewManager.getHoverX() - 26 + hoverDisplayX / 2), (inventoryViewManager.getHoverY() + 80 - hoverDisplayY / 2) - 46, textWidth + 17, (textHeight * 4) + 2, 9, 9);
             g2.setColor(new Color(36, 33, 52, 230));
-            g2.fillRoundRect((hoverX - 25 + hoverDisplayX / 2), (hoverY + 80 - hoverDisplayY / 2) - 45, textWidth + 15, (textHeight) * 4, 9, 9);
+            g2.fillRoundRect((inventoryViewManager.getHoverX() - 25 + hoverDisplayX / 2), (inventoryViewManager.getHoverY() + 80 - hoverDisplayY / 2) - 45, textWidth + 15, (textHeight) * 4, 9, 9);
 
             //3d text, resource cost
             for (int i = 0; i < item.itemRequirement.size(); i++) {
-                g2.drawImage(item.itemRequirement.get(i).getItem().getHotbarIcon(), hoverX - 20 + hoverDisplayX / 2, (hoverY + 80 - hoverDisplayY) + (15 * i), 16,16, null);
+                g2.drawImage(item.itemRequirement.get(i).getItem().getHotbarIcon(), inventoryViewManager.getHoverX() - 20 + hoverDisplayX / 2, (inventoryViewManager.getHoverY() + 80 - hoverDisplayY) + (15 * i), 16,16, null);
                 g2.setColor(Color.black);
                 g2.setFont(new Font("MONOSPACED", Font.BOLD, 13));
-                g2.drawString(Integer.toString(item.itemRequirement.get(i).getQuantity()), hoverX - 11 + hoverDisplayX / 2, (hoverY + 98 - hoverDisplayY) + (15 * i));
+                g2.drawString(Integer.toString(item.itemRequirement.get(i).getQuantity()), inventoryViewManager.getHoverX() - 11 + hoverDisplayX / 2, (inventoryViewManager.getHoverY() + 98 - hoverDisplayY) + (15 * i));
                 g2.setColor(Color.white);
-                g2.drawString(Integer.toString(item.itemRequirement.get(i).getQuantity()), hoverX - 10 + hoverDisplayX / 2, (hoverY + 98 - hoverDisplayY) + (15 * i));
+                g2.drawString(Integer.toString(item.itemRequirement.get(i).getQuantity()), inventoryViewManager.getHoverX() - 10 + hoverDisplayX / 2, (inventoryViewManager.getHoverY() + 98 - hoverDisplayY) + (15 * i));
 
                 g2.setColor(Color.black);
-                g2.drawString(item.itemRequirement.get(i).getItem().getItemName(), hoverX + hoverDisplayX / 2, (hoverY + 92 - hoverDisplayY) + (15 * i));
+                g2.drawString(item.itemRequirement.get(i).getItem().getItemName(), inventoryViewManager.getHoverX() + hoverDisplayX / 2, (inventoryViewManager.getHoverY() + 92 - hoverDisplayY) + (15 * i));
                 g2.setColor(Color.white);
 
                 if (!inventory.contains(item.itemRequirement.get(i).getItem(), item.itemRequirement.get(i).getQuantity())) {
                     g2.setColor(Color.red);
                 }
-                g2.drawString(item.itemRequirement.get(i).getItem().getItemName(), hoverX + 1 + hoverDisplayX / 2, (hoverY + 92 - hoverDisplayY) + (15 * i));
+                g2.drawString(item.itemRequirement.get(i).getItem().getItemName(), inventoryViewManager.getHoverX() + 1 + hoverDisplayX / 2, (inventoryViewManager.getHoverY() + 92 - hoverDisplayY) + (15 * i));
             }
 
             //3d text, item name
             g2.setFont(new Font("MONOSPACED", Font.BOLD, 15));
             g2.setColor(Color.black);
-            g2.drawString(item.name, hoverX - 20 + hoverDisplayX / 2, hoverY + 72 - hoverDisplayY);
+            g2.drawString(item.name, inventoryViewManager.getHoverX() - 20 + hoverDisplayX / 2, inventoryViewManager.getHoverY() + 72 - hoverDisplayY);
             g2.setColor(Color.white);
-            g2.drawString(item.name, hoverX - 19 + hoverDisplayX / 2, hoverY + 72 - hoverDisplayY);
+            g2.drawString(item.name, inventoryViewManager.getHoverX() - 19 + hoverDisplayX / 2, inventoryViewManager.getHoverY() + 72 - hoverDisplayY);
 
             //3d text, item use
             g2.setColor(Color.black);
-            g2.drawString(itemDescription, hoverX - 20 + hoverDisplayX / 2, hoverY + 130 - hoverDisplayY);
+            g2.drawString(itemDescription, inventoryViewManager.getHoverX() - 20 + hoverDisplayX / 2, inventoryViewManager.getHoverY() + 130 - hoverDisplayY);
             g2.setColor(Color.white);
-            g2.drawString(itemDescription, hoverX - 19 + hoverDisplayX / 2, hoverY + 130 - hoverDisplayY);
+            g2.drawString(itemDescription, inventoryViewManager.getHoverX() - 19 + hoverDisplayX / 2, inventoryViewManager.getHoverY() + 130 - hoverDisplayY);
         }
     }
     public void drawHoverItem(Graphics2D g2, Item selectedItem, int hoverX, int hoverY){

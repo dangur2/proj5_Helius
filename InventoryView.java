@@ -13,32 +13,27 @@ public class InventoryView {
     private final int itemButtonsRow = 3, itemButtonsCol = 9;
     private final SlotInteraction slotInteraction;
     private final SlotInteractionView slotInteractionView;
+    private final InventoryViewManager inventoryViewManager;
 
-    public InventoryView(Inventory inventory, SlotInteraction slotInteraction, SlotInteractionView slotInteractionView) {
+    public InventoryView(Inventory inventory, SlotInteraction slotInteraction, SlotInteractionView slotInteractionView, InventoryViewManager inventoryViewManager) {
         this.slotInteraction = slotInteraction;
         this.slotInteractionView = slotInteractionView;
         slotInteractionView.setInventory(inventory);
+        this.inventoryViewManager = inventoryViewManager;
         loadSprites();
         loadItemButtons();
     }
 
-    public void setSelectItem(Item selectItem){
-        slotInteraction.setSelectedItem(selectItem);
-        if(slotInteraction.getSelectedItem() != null){
-            slotInteraction.setHoldingItem(true);
-        }
-    }
-
-    public void LeftClick(int mouseX, int mouseY, boolean holdingShift) {
+    public void LeftClick(boolean holdingShift) {
         if (holdingShift) {
-            slotInteraction.shiftClick(mouseX, mouseY, inventoryButtonsCollision, slotInteraction.getHoverSlot());
+            slotInteraction.shiftClick(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), inventoryButtonsCollision, slotInteraction.getHoverSlot());
             return;
         }
-        slotInteraction.LeftClick(mouseX, mouseY, inventoryButtonsCollision);
+        slotInteraction.LeftClick(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), inventoryButtonsCollision);
     }
 
-    public void RightClick(int mouseX, int mouseY) {
-        slotInteraction.RightClick(mouseX, mouseY, inventoryButtonsCollision);
+    public void RightClick() {
+        slotInteraction.RightClick(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), inventoryButtonsCollision);
     }
 
     private void loadItemButtons() {
@@ -64,13 +59,13 @@ public class InventoryView {
         }
     }
 
-    public void Hover(int mouseX, int mouseY) {
-        slotInteraction.Hover(mouseX, mouseY, inventoryButtonsCollision);
+    public void Hover() {
+        slotInteraction.Hover(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), inventoryButtonsCollision);
     }
 
     public void draw(Graphics2D g2) {
         slotInteractionView.drawSlots(g2, itemSlot, inventoryButtonsCollision);
-        slotInteractionView.drawHoverItem(g2, slotInteraction.getSelectedItem(), slotInteraction.getHoverX(), slotInteraction.getHoverY());
-        slotInteractionView.drawHover(g2, slotInteraction.isDisplayHover(), slotInteraction.getHoverSlot(), leftClickIcon, rightClickIcon, slotInteraction.getHoverX(), slotInteraction.getHoverY(), hoverDisplayX, hoverDisplayY);
+        slotInteractionView.drawHoverItem(g2, inventoryViewManager.getSelectedItem(), slotInteraction.getHoverX(), slotInteraction.getHoverY());
+        slotInteractionView.drawHover(g2, slotInteraction.isDisplayHover(), slotInteraction.getHoverSlot(), leftClickIcon, rightClickIcon, hoverDisplayX, hoverDisplayY);
     }
 }
