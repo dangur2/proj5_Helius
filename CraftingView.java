@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import javax.imageio.ImageIO;
 
 public class CraftingView {
+
     private BufferedImage highlight;
     private final RecipeCatalog recipeCatalog;
     private final ArrayList<Rectangle> craftingButtons = new ArrayList<>();
@@ -40,20 +41,45 @@ public class CraftingView {
             }
         }
     }
-
-    public Item getSelectItem(){
-        return selectedItem;
-    }
-
     public void LeftClick(int mouseX, int mouseY) {
         ItemRecipe recipe = recipeCatalog.getRecipe(hoverSlot);
-        for (int i = 0; i < recipe.itemRequirement.size(); i++) {
-            if (craftingButtons.get(hoverSlot).contains(mouseX,mouseY) && hasAllItemRequirment(hoverSlot)) {
-                inventory.useResources(recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getItem(), recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getQuantity());
-                selectedItem = new Item(recipeCatalog.getRecipe(hoverSlot).craftedItem);
-                selectedItem.increaseQuantity(recipeCatalog.getRecipe(hoverSlot).amount-1);
-                inventoryViewManager.swapScreen(mouseX, mouseY);
+        if (selectedItem != null) {
+            if (inventoryViewManager.getInventoryButton().contains(mouseX, mouseY)) {
+                System.out.println("hej");
+                inventoryViewManager.swapScreen(mouseX, mouseY, selectedItem);
                 selectedItem = null;
+            }
+        } else {
+            for (int i = 0; i < recipe.itemRequirement.size(); i++) {
+                if (craftingButtons.get(hoverSlot).contains(mouseX, mouseY) && hasAllItemRequirment(hoverSlot)) {
+                    inventory.useResources(recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getItem(), recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getQuantity());
+                    selectedItem = new Item(recipeCatalog.getRecipe(hoverSlot).craftedItem);
+                    selectedItem.increaseQuantity(recipeCatalog.getRecipe(hoverSlot).amount - 1);
+                    inventoryViewManager.swapScreen(mouseX, mouseY, selectedItem);
+                    selectedItem = null;
+                }
+            }
+        }
+    }
+
+    public void RightClick(int mouseX, int mouseY) {
+        ItemRecipe recipe = recipeCatalog.getRecipe(hoverSlot);
+        for (int i = 0; i < recipe.itemRequirement.size(); i++) {
+            if (craftingButtons.get(hoverSlot).contains(mouseX, mouseY) && hasAllItemRequirment(hoverSlot)) {
+                inventory.useResources(recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getItem(), recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getQuantity());
+                if (selectedItem == null) {
+                    selectedItem = new Item(recipeCatalog.getRecipe(hoverSlot).craftedItem);
+                    selectedItem.increaseQuantity(recipeCatalog.getRecipe(hoverSlot).amount - 1);
+                    break;
+                }
+                if (selectedItem != null) {
+                    selectedItem.increaseQuantity(recipeCatalog.getRecipe(hoverSlot).amount);
+                    if (!hasAllItemRequirment(hoverSlot)) {
+                        inventoryViewManager.swapScreen(mouseX, mouseY, selectedItem);
+                        selectedItem = null;
+                    }
+                    break;
+                }
             }
         }
     }
@@ -73,9 +99,10 @@ public class CraftingView {
     private boolean hasItemRequirement(int slot, int index) {
         return inventory.contains(recipeCatalog.getRecipe(slot).itemRequirement.get(index).getItem(), recipeCatalog.getRecipe(slot).itemRequirement.get(index).getQuantity());
     }
-    private boolean hasAllItemRequirment(int recipe){
+
+    private boolean hasAllItemRequirment(int recipe) {
         for (int i = 0; i < recipeCatalog.getRecipe(recipe).itemRequirement.size(); i++) {
-            if (!hasItemRequirement(recipe,i)) {
+            if (!hasItemRequirement(recipe, i)) {
                 return false;
             }
         }
@@ -86,13 +113,12 @@ public class CraftingView {
         for (int i = 0; i < recipeCatalog.getSize(); i++) {
             if (hasAllItemRequirment(i)) {
                 g2.drawImage(recipeCatalog.getRecipe(i).sprite, (int) craftingButtons.get(i).getX() + 7, (int) craftingButtons.get(i).getY() + 5, null);
-            }
-            else{
+            } else {
                 g2.drawImage(recipeCatalog.getRecipe(i).grayedSprite, (int) craftingButtons.get(i).getX() + 7, (int) craftingButtons.get(i).getY() + 5, null);
             }
         }
         slotInteractionView.drawHoverItem(g2, selectedItem, hoverX, hoverY);
         slotInteractionView.drawCraftingHover(g2, craftingButtons, displayHover, hoverX, hoverY, hoverSlot, hoverDisplayX, hoverDisplayY, recipeCatalog.getRecipe(hoverSlot), highlight);
-        
+
     }
 }

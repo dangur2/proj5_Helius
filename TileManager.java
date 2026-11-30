@@ -119,7 +119,7 @@ public class TileManager {
     }
 
     public Point findFreePosition() {
-        int worldPadding = 5;
+        int worldPadding = 4;
         for (int i = 0; i < 500; i++) {
             int x = random.nextInt(worldPadding, mapCol - worldPadding) * gp.tileSize;
             int y = random.nextInt(worldPadding, mapRow - worldPadding) * gp.tileSize;
@@ -252,7 +252,6 @@ public class TileManager {
                     g2.drawImage(tc.getTile(decorationTileNum[j][i]).image, (j * (gp.tileSize) - (int) camera.getTx()), (i * (gp.tileSize) - (int) camera.getTy()), gp.tileSize, gp.tileSize, null);
                 }
             }
-
         }
     }
 

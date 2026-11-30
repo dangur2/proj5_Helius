@@ -10,5 +10,6 @@ public enum SoundEffect {
     AXE,
     RESOURCEBREAK,
     MOBHURT,
-    PLAYERHURT
+    PLAYERHURT,
+    PLAYERDEATH
 }

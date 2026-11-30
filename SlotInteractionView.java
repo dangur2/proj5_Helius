@@ -40,6 +40,7 @@ public class SlotInteractionView {
             }
         }
     }
+
     public void drawHover(Graphics2D g2, boolean displayHover, int hoverSlot, BufferedImage leftClickIcon, BufferedImage rightClickIcon, int hoverX, int hoverY, int hoverDisplayX, int hoverDisplayY){
         if (displayHover) {
             Item item = getItem(hoverSlot);
@@ -47,42 +48,63 @@ public class SlotInteractionView {
                 return;
             }
             String itemDescription = item.getHoverDescription();
-
+            String[] descLines = itemDescription.split("\n");
             g2.setFont(new Font("MONOSPACED", Font.BOLD, 15));
             FontMetrics textSize = g2.getFontMetrics();
-            int textWidth = Math.max(leftClickIcon.getWidth() + rightClickIcon.getWidth()+70, Math.max(textSize.stringWidth(item.getItemName()), textSize.stringWidth(itemDescription)));
-            int textHeight = textSize.getHeight();
+
+            int nameWidth = textSize.stringWidth(item.getItemName());
+            int descWidth = 0;
+            int mouseWidth = leftClickIcon.getWidth() + rightClickIcon.getWidth() + 70;
+            for (String line : descLines) {
+                descWidth = Math.max(descWidth, textSize.stringWidth(line));
+            }
+            int TextWidth = Math.max(mouseWidth, Math.max(nameWidth, descWidth));
+            
+            int lineHeight = textSize.getHeight();
+            int descHeight = descLines.length * 10;
+            int mouseHeight = leftClickIcon.getHeight();
+            int displayHeight = lineHeight + descHeight + mouseHeight + 10;
+            int displayWidth = TextWidth + 20;
+
+            int displayX = hoverX - 25 + hoverDisplayX / 2;
+            int displayY = hoverY - hoverDisplayY + 50;
+            int textPadding = 5;
+            //hover background
             g2.setColor(Color.black);
-            g2.fillRoundRect((hoverX - 46 + hoverDisplayX / 2), (hoverY - hoverDisplayY / 2) - 46, textWidth + 17, (textHeight + (leftClickIcon.getHeight() / 2) + 1) * 2, 9, 9);
+            g2.fillRoundRect(displayX - 1, displayY - 1, displayWidth + 2, displayHeight + 2, 9, 9);
             g2.setColor(new Color(36, 33, 52, 230));
-            g2.fillRoundRect((hoverX - 45 + hoverDisplayX / 2), (hoverY - hoverDisplayY / 2) - 45, textWidth + 15, (textHeight + (leftClickIcon.getHeight() / 2)) * 2, 9, 9);
+            g2.fillRoundRect(displayX, displayY, displayWidth, displayHeight, 9, 9);
 
-            //MouseIcons
-            g2.drawImage(leftClickIcon, hoverX - 40 + hoverDisplayX / 2, hoverY - 23, null);
-            g2.drawImage(rightClickIcon, hoverX + 15 + hoverDisplayX / 2, hoverY - 23, null);
-
-            //3d text, mousebutton information
+            int currY = displayY + 15;
+            //itemname
             g2.setColor(Color.black);
-            g2.drawString("All", hoverX - 30 + hoverDisplayX / 2, hoverY - 12);
+            g2.drawString(item.getItemName(), displayX + textPadding, currY);
             g2.setColor(Color.white);
-            g2.drawString("All", hoverX - 29 + hoverDisplayX / 2, hoverY - 12);
+            g2.drawString(item.getItemName(), displayX + 1 + textPadding, currY);
+
+            currY += 5;
+            //itemdesc
+            for (String line : descLines) {
+                currY += 10;
+                g2.setColor(Color.black);
+                g2.drawString(line,displayX + textPadding, currY);
+                g2.setColor(Color.white);
+                g2.drawString(line,displayX + textPadding + 1, currY);
+            }
+            int mouseY = displayY + displayHeight - mouseHeight - 10;
+            //mousebuttons
+            g2.drawImage(leftClickIcon, displayX + textPadding, mouseY + textPadding, null);
+            g2.drawImage(leftClickIcon, displayX + textPadding + 60, mouseY+ textPadding, null);
+            //mousebuttontext
+            g2.setColor(Color.black);
+            g2.drawString("All", displayX + textPadding + 10, mouseY+15);
+            g2.setColor(Color.white);
+            g2.drawString("All", displayX + textPadding + 11, mouseY+15);
 
             g2.setColor(Color.black);
-            g2.drawString("1x", hoverX + 24 + hoverDisplayX / 2, hoverY - 12);
+            g2.drawString("1x", displayX + textPadding + 70, mouseY+15);
             g2.setColor(Color.white);
-            g2.drawString("1x", hoverX + 25 + hoverDisplayX / 2, hoverY - 12);
-
-            //3d text, item name
-            g2.setColor(Color.black);
-            g2.drawString(item.getItemName(), hoverX - 40 + hoverDisplayX / 2, hoverY - 12 - hoverDisplayY);
-            g2.setColor(Color.white);
-            g2.drawString(item.getItemName(), hoverX - 39 + hoverDisplayX / 2, hoverY - 12 - hoverDisplayY);
-
-            //3d text, item use
-            g2.setColor(Color.black);
-            g2.drawString(itemDescription, hoverX - 40 + hoverDisplayX / 2, hoverY + 5 - hoverDisplayY);
-            g2.setColor(Color.white);
-            g2.drawString(itemDescription, hoverX - 39 + hoverDisplayX / 2, hoverY + 5 - hoverDisplayY);
+            g2.drawString("1x", displayX + textPadding + 71, mouseY+15);
         }
     }
     public void drawCraftingHover(Graphics2D g2, ArrayList<Rectangle> list, boolean displayHover, int hoverX, int hoverY, int hoverSlot, int hoverDisplayX, int hoverDisplayY, ItemRecipe item, BufferedImage highlight){

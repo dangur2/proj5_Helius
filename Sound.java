@@ -26,6 +26,7 @@ public class Sound {
         soundEffects.put(SoundEffect.RESOURCEBREAK, createClip("/assets/Sound/resourceBreak.wav"));
         soundEffects.put(SoundEffect.MOBHURT, createClip("/assets/Sound/mobHurt.wav"));
         soundEffects.put(SoundEffect.PLAYERHURT, createClip("/assets/Sound/playerHurt.wav"));
+        soundEffects.put(SoundEffect.PLAYERDEATH, createClip("/assets/Sound/playerDeath.wav"));
     }
 
     private Clip createClip(String filePath) {

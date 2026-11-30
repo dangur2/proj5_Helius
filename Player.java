@@ -47,8 +47,8 @@ public class Player extends Entity {
         this.currHealth -= x;
         if (currHealth < 1) {
             currHealth = 0;
+            gp.playSound(SoundEffect.PLAYERDEATH);
             gameEngine.setCurrentState(GameState.LOSE);
-            //fixa deathstate
         }
     }
 
@@ -220,7 +220,7 @@ public class Player extends Entity {
 
     public void setStartingValues(TileManager currTileManager) {
         Point spawnPoint = currTileManager.findFreePosition();
-        speed = 150; //150 default
+        speed = 850; //150 default
         x = spawnPoint.x;
         y = spawnPoint.y;
         playerCollision = true;
@@ -347,9 +347,7 @@ public class Player extends Entity {
         if (dy <= -1) {
             direction = Direction.UP;
         }
-
         updateWalkingSprite();
-
     }
 
     private void updateWalkingSprite() {

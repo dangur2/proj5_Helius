@@ -1,4 +1,5 @@
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -44,8 +45,11 @@ public class PlacedMob {
         this.currentHealth += x;
     }
 
-    public List<Integer> getDrop() {
-        return this.mob.mobDrops;
+    public List<Item> getDrop() {
+        return mob.mobDrops;
+    }
+    public int getDropQuantity(){
+        return mob.dropQuantity;
     }
 
     public int getYSort() {
@@ -167,6 +171,13 @@ public class PlacedMob {
         int mobX = (int) (x - camera.getTx());
         int mobY = (int) (y - camera.getTy());
         g2.drawImage(image, mobX, mobY, mob.width, mob.height, null);
+
+        
+        double fillHealth = ((double) currentHealth / 100) * (double) 100;
+        g2.setColor(new Color(36, 33, 52, 230));
+        g2.drawRect(mobX, mobY-10, 50, 5);
+        g2.setColor(new Color(255, 0, 0));
+        g2.fillRect(mobX, mobY-9, (int) fillHealth, 4);
         // g2.setColor(Color.red);
         // g2.drawRect(collArea.x - (int)camera.getTx(), collArea.y - (int) camera.getTy(), collArea.width, collArea.height);
     }

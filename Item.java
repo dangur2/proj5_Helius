@@ -82,7 +82,7 @@ public class Item {
     public String getHoverDescription() {
         return switch (type) {
             case CONSUMABLE ->
-                "Heal:" + heal;
+                "Health:+" + heal+"\nStamina:+"+heal;
             case AXE ->
                 "Chops wood";
             case PICKAXE ->

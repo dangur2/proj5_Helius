@@ -4,7 +4,7 @@ public class ItemCatalog {
     private final Item[] item;
 
     public ItemCatalog() {
-        item = new Item[31];
+        item = new Item[32];
         loadItems();
     }
 
@@ -41,6 +41,7 @@ public class ItemCatalog {
             item[28] = new Item("Iron axe", ItemType.AXE, "/assets/Sprites/hotbar_ironAxe.png", "/assets/Sprites/held_ironAxe.png", 1, 0, 4);
             item[29] = new Item("Iron hoe", ItemType.HOE, "/assets/Sprites/hotbar_ironHoe.png", "/assets/Sprites/held_ironHoe.png", 1, 0, 4);
             item[30] = new Item("Iron shovel", ItemType.SHOVEL, "/assets/Sprites/hotbar_ironShovel.png", "/assets/Sprites/held_ironShovel.png", 1, 0, 4);
+            item[31] = new Item("Bones", ItemType.MATERIAL, "/assets/Resource/bones.png", "/assets/Resource/bones.png", 1, 0, 0);
         } catch (Exception e) {
         }
     }

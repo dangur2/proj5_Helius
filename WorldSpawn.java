@@ -185,7 +185,7 @@ public class WorldSpawn {
         for (int i = 0; i < itemTypes.size(); i++) {
             currSum += randomSpawnCatalog.getItem(itemTypes.get(i)).spawnWeigth;
             if (randomWeight < currSum) {
-                System.out.println("spawning item "+randomSpawnCatalog.getItem(itemTypes.get(i)).item.getItemName());
+                // System.out.println("spawning item "+randomSpawnCatalog.getItem(itemTypes.get(i)).item.getItemName());
                 return randomSpawnCatalog.getItem(itemTypes.get(i));
             }
         }
@@ -210,11 +210,13 @@ public class WorldSpawn {
         Rectangle hitTile = new Rectangle(targetCol * gp.tileSize, targetRow * gp.tileSize, gp.tileSize, gp.tileSize);
         for (Point i : spawnedMob.keySet()) {
             if (hitTile.intersects(spawnedMob.get(i).getCollArea())) {
-                System.out.println(spawnedMob.get(i).getHealth());
                 spawnedMob.get(i).takeDamage(dmg);
                 gp.playSound(SoundEffect.MOBHURT);
                 if (spawnedMob.get(i).getHealth() < 1) {
-                    //dropItem
+                    for (Item item : spawnedMob.get(i).getDrop()) {
+                        dropItem(item, spawnedMob.get(i).getDropQuantity(), (int) spawnedMob.get(i).getCollArea().getX()/gp.tileSize, (int) spawnedMob.get(i).getCollArea().getY()/gp.tileSize);
+                        System.out.println("spawned "+item.getItemName()+" at: "+(int) spawnedMob.get(i).getCollArea().getX()/gp.tileSize+" "+(int) spawnedMob.get(i).getCollArea().getY()/gp.tileSize);
+                    }
                     spawnedMob.remove(i);
                 }
                 return true;
@@ -230,7 +232,7 @@ public class WorldSpawn {
                 groundResourceSpawn.get(i).setHealth(-toolDamage);
                 if (groundResourceSpawn.get(i).getHealth() < 1) {
                     gp.playSound(SoundEffect.RESOURCEBREAK);
-                    dropItem(groundResourceSpawn.get(i), targetCol, targetRow);
+                    dropItem(groundResourceSpawn.get(i).getDrop(), groundResourceSpawn.get(i).getDropAmount(), targetCol, targetRow);
                     tm.removeIsBlocked(groundResourceSpawn.get(i).getCollArea());
                     groundResourceSpawn.remove(i);
                     break;
@@ -260,9 +262,9 @@ public class WorldSpawn {
         return false;
     }
 
-    private void dropItem(PlacedResource resource, int dropCol, int dropRow) {
-        for (int i = 0; i < resource.getDropAmount(); i++) {
-            resourceDrop.add(new PlacedItem(resource.getResource().drop, new Point(dropCol * 32 + r.nextInt(-32, 32), dropRow * 32 + r.nextInt(-32, 32))));
+    private void dropItem(Item item, int amount, int dropCol, int dropRow) {
+        for (int i = 0; i < amount; i++) {
+            resourceDrop.add(new PlacedItem(item, new Point(dropCol * 32 + r.nextInt(-32, 32), dropRow * 32 + r.nextInt(-32, 32))));
         }
     }
 

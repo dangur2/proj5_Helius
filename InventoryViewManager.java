@@ -50,10 +50,10 @@ public class InventoryViewManager {
         holdingShift = shiftPressed;
     }
 
-    public void swapScreen(int mouseX, int mouseY) {
+    public void swapScreen(int mouseX, int mouseY, Item selectedItem) {
         showInventory = true;
         showCrafting = false;
-        inventoryView.setSelectItem(craftingView.getSelectItem());
+        inventoryView.setSelectItem(selectedItem);
         inventoryView.Hover(mouseX, mouseY);
     }
     public void closeChest(){
@@ -76,6 +76,9 @@ public class InventoryViewManager {
         showCrafting = false;
         this.currChest = currChest;
         chestView.setChest(currChest);
+    }
+    public Rectangle getInventoryButton(){
+        return menuButtonsCollision.get(0);
     }
 
     public void LeftClick(int mouseX, int mouseY) {
@@ -111,9 +114,13 @@ public class InventoryViewManager {
         if (showInventory) {
             inventoryView.RightClick(mouseX, mouseY);
         }
+        if (showCrafting) {
+            craftingView.RightClick(mouseX, mouseY);
+        }
         if (showChest) {
             chestView.RightClick(mouseX, mouseY);
         }
+        
     }
 
     public void Hover(int mouseX, int mouseY) {

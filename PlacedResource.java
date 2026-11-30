@@ -34,6 +34,9 @@ public class PlacedResource {
     public int getDropAmount(){
         return dropAmount;
     }
+    public Item getDrop(){
+        return resource.drop;
+    }
 
     public int getySort() {
         return ySort;
