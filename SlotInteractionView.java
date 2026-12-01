@@ -169,10 +169,11 @@ public class SlotInteractionView {
             g2.drawString(itemDescription, inventoryViewManager.getHoverX() - 19 + hoverDisplayX / 2, inventoryViewManager.getHoverY() + 130 - hoverDisplayY);
         }
     }
-    public void drawHoverItem(Graphics2D g2, Item selectedItem, int hoverX, int hoverY){
-        if (selectedItem != null) {
-            g2.drawImage(selectedItem.getHotbarIcon(), hoverX, hoverY, null);
-            g2.drawString(Integer.toString(selectedItem.getQuantity()), hoverX, hoverY);
+    public void drawHoverItem(Graphics2D g2){
+        if (inventoryViewManager.getSelectedItem() != null) {
+            g2.setFont(new Font("MONOSPACED", Font.BOLD, 13));
+            g2.drawImage(inventoryViewManager.getSelectedItem().getHotbarIcon(), inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY(), null);
+            g2.drawString(Integer.toString(inventoryViewManager.getSelectedItem().getQuantity()), inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY());
         }
     }
 }

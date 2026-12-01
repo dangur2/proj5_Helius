@@ -50,15 +50,18 @@ public class SlotInteraction {
                         setItem(selectedSlot, inventoryViewManager.getSelectedItem());
                         inventoryViewManager.removeSelectedItem();
                         holdingItem = false;
+                        break;
                     } else if (getItem(selectedSlot) != null) { //adderar itemstacks, ifall du håller i en item och trycker på samma item i en annan stack
                         if (getItem(selectedSlot).getItemName().equals(inventoryViewManager.getSelectedItem().getItemName())) {
                             getItem(selectedSlot).increaseQuantity(inventoryViewManager.getSelectedItem().getQuantity());
                             holdingItem = false;
                             inventoryViewManager.removeSelectedItem();
+                            break;
                         } else { //byter items, om du håller i en item och trycker på en annan item
                             heldItem = getItem(selectedSlot);
                             setItem(selectedSlot, inventoryViewManager.getSelectedItem());
                             inventoryViewManager.setSelectedItem(heldItem);
+                            break;
                         }
                     }
                 }
@@ -112,7 +115,6 @@ public class SlotInteraction {
         }
         if (this.chest != null) {
             if (slot < 36) {
-
                 chest.getChestInventory().addItem(item);
                 inventory.removeItem(slot);
             } else {

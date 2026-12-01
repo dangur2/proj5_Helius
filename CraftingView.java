@@ -40,39 +40,55 @@ public class CraftingView {
             }
         }
     }
-    public void LeftClick() {
+    private void consumeResources(ItemRecipe recipe, Inventory inventory){
+        for (int i = 0; i < recipe.itemRequirement.size(); i++) {
+            inventory.useResources(recipe.itemRequirement.get(i).getItem(), recipe.itemRequirement.get(i).getQuantity());
+        }
+    }
+
+    public void LeftClick(boolean holdingShift) {
         ItemRecipe recipe = recipeCatalog.getRecipe(hoverSlot);
-        if (inventoryViewManager.getSelectedItem() == null) {
-            for (int i = 0; i < recipe.itemRequirement.size(); i++) {
-                if (craftingButtons.get(hoverSlot).contains(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY()) && hasAllItemRequirment(hoverSlot)) {
-                    inventory.useResources(recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getItem(), recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getQuantity());
-                    inventoryViewManager.setSelectedItem(new Item(recipeCatalog.getRecipe(hoverSlot).craftedItem));
-                    inventoryViewManager.getSelectedItem().increaseQuantity(recipeCatalog.getRecipe(hoverSlot).amount - 1);
-                    inventoryViewManager.swapScreen();
-                    inventoryViewManager.removeSelectedItem();
+        if (inventoryViewManager.getSelectedItem() == null && holdingShift) {
+            Item craftedItem = null;
+            if (craftingButtons.get(hoverSlot).contains(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY()) && hasAllItemRequirment(hoverSlot)) {
+                while (hasAllItemRequirment(hoverSlot)) {
+                    consumeResources(recipe, inventory);
+                    if (craftedItem == null) {
+                        craftedItem = new Item(recipe.craftedItem);
+                        craftedItem.increaseQuantity(recipe.amount - 1);
+                    } else {
+                        craftedItem.increaseQuantity(recipe.amount);
+                    }
                 }
+                
+            }if (craftedItem != null) {
+                inventory.addCopyOf(craftedItem);
+                inventoryViewManager.swapScreen();
+            }
+        } else if (inventoryViewManager.getSelectedItem() == null) {
+            if (craftingButtons.get(hoverSlot).contains(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY()) && hasAllItemRequirment(hoverSlot)) {
+                consumeResources(recipe, inventory);
+                inventoryViewManager.setSelectedItem(new Item(recipe.craftedItem));
+                inventoryViewManager.getSelectedItem().increaseQuantity(recipe.amount - 1);
+                inventoryViewManager.swapScreen();
             }
         }
     }
 
     public void RightClick() {
         ItemRecipe recipe = recipeCatalog.getRecipe(hoverSlot);
-        for (int i = 0; i < recipe.itemRequirement.size(); i++) {
-            if (craftingButtons.get(hoverSlot).contains(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY()) && hasAllItemRequirment(hoverSlot)) {
-                inventory.useResources(recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getItem(), recipeCatalog.getRecipe(hoverSlot).itemRequirement.get(i).getQuantity());
-                if (inventoryViewManager.getSelectedItem() == null) {
-                    inventoryViewManager.setSelectedItem(new Item(recipeCatalog.getRecipe(hoverSlot).craftedItem));
-                    inventoryViewManager.getSelectedItem().increaseQuantity(recipeCatalog.getRecipe(hoverSlot).amount - 1);
-                    break;
-                }
-                if (inventoryViewManager.getSelectedItem() != null) {
-                    inventoryViewManager.getSelectedItem().increaseQuantity(recipeCatalog.getRecipe(hoverSlot).amount);
-                    if (!hasAllItemRequirment(hoverSlot)) {
-                        inventoryViewManager.swapScreen();
-                        inventoryViewManager.removeSelectedItem();
-                    }
-                    break;
-                }
+        if (craftingButtons.get(hoverSlot).contains(inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY()) && hasAllItemRequirment(hoverSlot)) {
+            if (inventoryViewManager.getSelectedItem() == null || inventoryViewManager.getSelectedItem().getItemName().equals(recipe.craftedItem.getItemName())) {
+                consumeResources(recipe, inventory);
+            }
+            if (inventoryViewManager.getSelectedItem() == null) {
+                inventoryViewManager.setSelectedItem(new Item(recipe.craftedItem));
+                inventoryViewManager.getSelectedItem().increaseQuantity(recipe.amount - 1);
+            } else if (inventoryViewManager.getSelectedItem() != null && inventoryViewManager.getSelectedItem().getItemName().equals(recipe.craftedItem.getItemName())) {
+                inventoryViewManager.getSelectedItem().increaseQuantity(recipe.amount);
+            }
+            if (!hasAllItemRequirment(hoverSlot)) {
+                inventoryViewManager.swapScreen();
             }
         }
     }
@@ -108,7 +124,7 @@ public class CraftingView {
                 g2.drawImage(recipeCatalog.getRecipe(i).grayedSprite, (int) craftingButtons.get(i).getX() + 7, (int) craftingButtons.get(i).getY() + 5, null);
             }
         }
-        slotInteractionView.drawHoverItem(g2, inventoryViewManager.getSelectedItem(), inventoryViewManager.getHoverX(), inventoryViewManager.getHoverY());
+        slotInteractionView.drawHoverItem(g2);
         slotInteractionView.drawCraftingHover(g2, craftingButtons, displayHover, hoverSlot, hoverDisplayX, hoverDisplayY, recipeCatalog.getRecipe(hoverSlot), highlight);
     }
 }

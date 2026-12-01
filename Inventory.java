@@ -148,4 +148,12 @@ public class Inventory {
     public boolean isEmpty(int x) {
         return this.inventory[x] == null;
     }
+    public boolean isFull(){
+        for (int i = 0; i < inventory.length; i++) {
+            if (inventory[i] != null) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

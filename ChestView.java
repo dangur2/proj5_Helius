@@ -53,7 +53,7 @@ public class ChestView {
         g2.drawImage(chestBackground, 191, 20, null);
         g2.drawImage(exitButton, (int) chest.getExitButton().getX(), (int) chest.getExitButton().getY(), null);
         slotInteractionView.drawSlots(g2, itemSlot, chestViewButtons);
-        slotInteractionView.drawHoverItem(g2, inventoryViewManager.getSelectedItem(), slotInteraction.getHoverX(), slotInteraction.getHoverY());
+        slotInteractionView.drawHoverItem(g2);
         slotInteractionView.drawHover(g2, slotInteraction.isDisplayHover(), slotInteraction.getHoverSlot(), leftClickIcon, rightClickIcon, hoverDisplayX, hoverDisplayY);
     }
 

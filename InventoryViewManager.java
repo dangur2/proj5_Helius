@@ -40,6 +40,7 @@ public class InventoryViewManager {
         loadMenuButtons();
     }
     public void bPressed(){
+        resetHeldItem();
         if (currentlyDrawing()) {
             showCrafting = false;
             showInventory = false;
@@ -50,15 +51,22 @@ public class InventoryViewManager {
             showCrafting = false;
         }
     }
+    private void resetHeldItem(){
+        if (getSelectedItem() != null) {
+            inventory.addItem(getSelectedItem());
+            removeSelectedItem();
+        }
+    }
     public void setShiftPressed(boolean shiftPressed){
         holdingShift = shiftPressed;
     }
     public void setSelectedItem(Item item){
         selectedItem = item;
-        System.out.println(selectedItem.getItemName());
+        slotInteraction.setHoldingItem(true);
     }
     public void removeSelectedItem(){
         selectedItem = null;
+        slotInteraction.setHoldingItem(false);
     }
     public Item getSelectedItem(){
         return selectedItem;
@@ -115,7 +123,7 @@ public class InventoryViewManager {
             inventoryView.LeftClick(holdingShift);
         }
         if (showCrafting) {
-            craftingView.LeftClick();
+            craftingView.LeftClick(holdingShift);
         }
         if (showChest) {
             chestView.LeftClick(holdingShift);

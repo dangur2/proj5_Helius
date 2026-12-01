@@ -65,7 +65,7 @@ public class InventoryView {
 
     public void draw(Graphics2D g2) {
         slotInteractionView.drawSlots(g2, itemSlot, inventoryButtonsCollision);
-        slotInteractionView.drawHoverItem(g2, inventoryViewManager.getSelectedItem(), slotInteraction.getHoverX(), slotInteraction.getHoverY());
+        slotInteractionView.drawHoverItem(g2);
         slotInteractionView.drawHover(g2, slotInteraction.isDisplayHover(), slotInteraction.getHoverSlot(), leftClickIcon, rightClickIcon, hoverDisplayX, hoverDisplayY);
     }
 }
