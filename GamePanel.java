@@ -98,7 +98,7 @@ public class GamePanel extends JPanel implements ClickListener {
             }
         });
         if (!inventoryViewManager.currentlyDrawing()) {
-            hudView.draw(g2);
+            hudView.draw(g2, levelManager.getCurrWorldSpawn().isHoverGroundItem(mouseHandler.getMx()+(int)camera.getTx(), mouseHandler.getMy()+(int)camera.getTy()));
             playerHealthView.draw(g2, player.getHealth(), player.getStamina());
         }
         if (inventoryViewManager.currentlyDrawing()) {

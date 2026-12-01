@@ -497,6 +497,7 @@ public class Player extends Entity {
         if (previewToolHit) {
             g2.drawImage(tileHighLight, targetCol * gp.tileSize - (int) camera.getTx(), targetRow * gp.tileSize - (int) camera.getTy(), null);
         }
+        g2.drawRect((int) getCollison().getX() - (int) camera.getTx(), (int) getCollison().getY() - (int) camera.getTy(), (int) getCollison().getWidth(), (int) getCollison().getHeight());
 
     }
 

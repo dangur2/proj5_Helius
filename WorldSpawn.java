@@ -1,4 +1,5 @@
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -324,6 +325,14 @@ public class WorldSpawn {
     public HashMap<Point, PlacedMob> getSpawnedMob() {
         return spawnedMob;
     }
+    public boolean isHoverGroundItem(int mouseX, int mouseY){
+        for (PlacedItem i : groundItemsSpawn) {
+            if (i.getCollArea().contains(mouseX, mouseY)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     public void draw(Graphics2D g2, Camera camera) {
         for (PlacedItem i : resourceDrop) {
@@ -331,6 +340,10 @@ public class WorldSpawn {
         }
         for (PlacedItem i : groundItemsSpawn) {
             g2.drawImage(i.getItem().getHeldIcon(), (int) i.getBounds().getX() - (int) camera.getTx(), (int) i.getBounds().getY() - (int) camera.getTy(), null);
+            g2.setColor(Color.red);
+            g2.drawRect((int) i.getBounds().getX() - (int) camera.getTx(), (int) i.getBounds().getY() - (int)camera.getTy(), (int) i.getBounds().getWidth(), (int) i.getBounds().getHeight());
+            g2.setColor(Color.blue);
+            g2.drawRect((int) i.getCollArea().getX() - (int) camera.getTx(), (int) i.getCollArea().getY() - (int)camera.getTy(), (int) i.getCollArea().getWidth(), (int) i.getCollArea().getHeight());
         }
     }
 }

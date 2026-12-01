@@ -11,5 +11,6 @@ public enum SoundEffect {
     RESOURCEBREAK,
     MOBHURT,
     PLAYERHURT,
-    PLAYERDEATH
+    PLAYERDEATH,
+    EAT
 }

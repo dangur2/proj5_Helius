@@ -11,12 +11,12 @@ import javax.imageio.ImageIO;
 public class HudView {
 
     //bry dig inte om alla dessa variabler :3
-    private BufferedImage inventoryBackground, inventoryTooltip, tooltipDestroy, tooltipUse;
+    private BufferedImage inventoryBackground, inventoryTooltip, tooltipDestroy, tooltipUse, itemPickup;
     private final Player player;
     private final int hotbarX = 191, hotbarY = 415;
     private final int column = 9;
     private final int slotSize = 46, slotSpacing = 49, highlightPadding = 6, numberPadding = 10, itemPaddingX = 5, itemPaddingY = 7;
-    private final int tooltipPadding = 65, tooltipTextPaddingX = 35, tooltipTextPaddingY = 30, hoverDisplayX = 71, hoverDisplayY = 34 ;
+    private final int tooltipPadding = 65, tooltipTextPaddingX = 35, tooltipTextPaddingY = 30, hoverDisplayX = 71, hoverDisplayY = 34;
     private int hoverX, hoverY;
     private final ArrayList<Rectangle> slots = new ArrayList<>();
     private final ArrayList<Rectangle> destroyTooltip = new ArrayList<>();
@@ -53,10 +53,15 @@ public class HudView {
         }
         //använder en item och om den har heal, så healar den för den mängden och spelar ett ljud
         if (useTooltip.get(selectedSlot).contains(x, y) && showTooltip) {
-            int heal = player.getInventory().useItem(selectedSlot);
-            player.increaseHealth(heal);
-            player.increaseStamina(heal);
-            gp.playSound(SoundEffect.USE);
+            if (player.getInventory().getItem(selectedSlot).getItemType() == ItemType.CONSUMABLE) {
+                int heal = player.getInventory().useItem(selectedSlot);
+                gp.playSound(SoundEffect.EAT);
+                player.increaseHealth(heal);
+                player.increaseStamina(heal);
+            } else {
+                gp.playSound(SoundEffect.USE);
+            }
+
             showTooltip = false;
             return;
         }
@@ -73,9 +78,11 @@ public class HudView {
     public Item getSelectedItem() {
         return player.getInventory().getItem(selectedSlot);
     }
-    public void setSelectItem(int x){
+
+    public void setSelectItem(int x) {
         this.selectedSlot = x;
     }
+
     public int getSelectedSlot() {
         return selectedSlot;
     }
@@ -131,11 +138,13 @@ public class HudView {
             inventoryTooltip = ImageIO.read(getClass().getResourceAsStream("/assets/Background/hotbarTooltip.png"));
             tooltipDestroy = ImageIO.read(getClass().getResourceAsStream("/assets/Font/tooltipDestroy.png"));
             tooltipUse = ImageIO.read(getClass().getResourceAsStream("/assets/Font/tooltipUse.png"));
+            itemPickup = ImageIO.read(getClass().getResourceAsStream("/assets/Background/itemPickup.png"));
+
         } catch (Exception e) {
         }
     }
 
-    public void draw(Graphics2D g2) {
+    public void draw(Graphics2D g2, boolean hoveringItem) {
         g2.drawImage(inventoryBackground, hotbarX, hotbarY, null); //ritar backgrunden av hotbaren
         for (int i = 0; i < column; i++) {
             if (i == selectedSlot) { //ritar highlight runt en slot
@@ -158,7 +167,7 @@ public class HudView {
         }
         if (displayHover) {
             Item item = player.getInventory().getItem(hoveredSlot);
-            if(item == null){
+            if (item == null) {
                 return;
             }
             String itemDescription = item.getHoverDescription();
@@ -168,7 +177,7 @@ public class HudView {
             int textWidth = Math.max(textSize.stringWidth(item.getItemName()), textSize.stringWidth(itemDescription));
             int textHeight = textSize.getHeight();
             g2.setColor(Color.black);
-            g2.fillRoundRect((hoverX - 46 + hoverDisplayX / 2), (hoverY - hoverDisplayY / 2) - 46, textWidth + 17, (textHeight+1) * 2, 9, 9);
+            g2.fillRoundRect((hoverX - 46 + hoverDisplayX / 2), (hoverY - hoverDisplayY / 2) - 46, textWidth + 17, (textHeight + 1) * 2, 9, 9);
             g2.setColor(new Color(36, 33, 52, 230));
             g2.fillRoundRect((hoverX - 45 + hoverDisplayX / 2), (hoverY - hoverDisplayY / 2) - 45, textWidth + 15, (textHeight) * 2, 9, 9);
 
@@ -183,7 +192,9 @@ public class HudView {
             g2.drawString(itemDescription, hoverX - 40 + hoverDisplayX / 2, hoverY + 5 - hoverDisplayY);
             g2.setColor(Color.white);
             g2.drawString(itemDescription, hoverX - 39 + hoverDisplayX / 2, hoverY + 5 - hoverDisplayY);
-
+        }
+        if (hoveringItem) {
+            g2.drawImage(itemPickup, hoverX+10, hoverY+10,null);
         }
     }
 
