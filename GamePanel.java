@@ -34,6 +34,7 @@ public class GamePanel extends JPanel implements ClickListener {
     private volatile ArrayList<RenderObjects> ySort = new ArrayList<>();
     private TileManager currTileManager;
     private final LoseMenuView loseMenuView;
+    private int scrollNum = 0;
 
     public GamePanel(MapType mapType, MouseHandler mh, GameEngine ge) {
         this.gameEngine = ge;
@@ -53,6 +54,7 @@ public class GamePanel extends JPanel implements ClickListener {
         this.addKeyListener(kh);
         this.addMouseListener(mh);
         this.addMouseMotionListener(mh);
+        this.addMouseWheelListener(mh);
 
         setPreferredSize(new Dimension(screenSizeX, screenSizeY));
     }
@@ -203,5 +205,18 @@ public class GamePanel extends JPanel implements ClickListener {
 
     public void playSound(SoundEffect i) {
         gameEngine.playSound(i);
+    }
+
+    @Override
+    public void OnScroll(int x) {
+        if (!inventoryViewManager.currentlyDrawing()) {
+            scrollNum += x;
+            if (scrollNum > 8) {
+                scrollNum = 0;
+            } else if (scrollNum < 0) {
+                scrollNum = 8;
+            }
+            hudView.setSelectItem(scrollNum);
+        }
     }
 }

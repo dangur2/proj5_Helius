@@ -71,4 +71,8 @@ public class TitleScreen extends JPanel implements ClickListener {
     public void OnHover(int x, int y) {
 
     }
+
+    @Override
+    public void OnScroll(int x) {
+    }
 }

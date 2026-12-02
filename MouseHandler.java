@@ -2,12 +2,15 @@
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+import java.awt.event.MouseWheelEvent;
+import java.awt.event.MouseWheelListener;
 
-public class MouseHandler implements MouseListener, MouseMotionListener{
+public class MouseHandler implements MouseListener, MouseMotionListener, MouseWheelListener{
 
     private ClickListener active;
     private int x, y;
     private boolean rightClickPressed = false;
+    private int scrollNum = 0;
 
     public MouseHandler() {
         
@@ -70,5 +73,10 @@ public class MouseHandler implements MouseListener, MouseMotionListener{
 
     public boolean isRightClickPressed() {
         return rightClickPressed;
+    }
+
+    @Override
+    public void mouseWheelMoved(MouseWheelEvent e) {
+        active.OnScroll(e.getWheelRotation());
     }
 }
