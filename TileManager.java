@@ -22,24 +22,29 @@ public class TileManager {
         this.gp = gp;
         tile = new Tile[15];
     }
-    public int getWorldSizeX(){
+
+    public int getWorldSizeX() {
         return mapCol;
     }
-    public int getWorldSizeY(){
+
+    public int getWorldSizeY() {
         return mapRow;
     }
-    public void setMapSize(int mapCol, int mapRow){
+
+    public void setMapSize(int mapCol, int mapRow) {
         this.mapCol = mapCol;
         this.mapRow = mapRow;
         mapTileNum = new int[mapCol][mapRow];
         decorationTileNum = new int[mapCol][mapRow];
-        isBlocked = new boolean[mapCol*gp.tileSize][mapRow*gp.tileSize];
+        isBlocked = new boolean[mapCol * gp.tileSize][mapRow * gp.tileSize];
         hasBridge = new boolean[mapCol][mapRow];
     }
-    public void setMapTileNum(int x, int y, int tileID){
+
+    public void setMapTileNum(int x, int y, int tileID) {
         mapTileNum[x][y] = tileID;
     }
-    public void setDecorationTileNum(int x, int y, int tileID){
+
+    public void setDecorationTileNum(int x, int y, int tileID) {
         decorationTileNum[x][y] = tileID;
     }
 
@@ -58,23 +63,27 @@ public class TileManager {
             }
         }
     }
-    public void setBridge(int x, int y){
+
+    public void setBridge(int x, int y) {
         if (x > 0 && x < gp.worldCol && y > 0 && y < gp.worldRow) {
             hasBridge[x][y] = true;
         }
-        
+
     }
-    public void removeBridge(int x, int y){
+
+    public void removeBridge(int x, int y) {
         if (x > 0 && x < gp.worldCol && y > 0 && y < gp.worldRow) {
             hasBridge[x][y] = false;
         }
     }
-    public boolean isBridge(int x, int y){
+
+    public boolean isBridge(int x, int y) {
         if (x < gp.worldCol && x > 0 && y > 0 && y < gp.worldRow) {
             return hasBridge[x][y] == true;
-        }       
+        }
         return false;
     }
+
     public boolean IsBlocked(int x, int y) {
         return isBlocked[x][y] == true;
     }
@@ -82,10 +91,12 @@ public class TileManager {
     public Tile getTileNum(int x, int y) {
         return tc.getTile(mapTileNum[(int) x][(int) y]);
     }
-    public int getMapTileNum(int x, int y){
+
+    public int getMapTileNum(int x, int y) {
         return mapTileNum[x][y];
     }
-    public boolean isWaterTile(int x, int y){
+
+    public boolean isWaterTile(int x, int y) {
         return tc.isWaterTile(getTileNum(x, y));
     }
 
@@ -94,7 +105,7 @@ public class TileManager {
         if (worldX < 0 || worldY < 0 || worldX >= mapCol * gp.tileSize || worldY >= mapRow * gp.tileSize) {
             return true;
         }
-        if (isBridge((int)worldX / gp.tileSize, (int) worldY / gp.tileSize)) {
+        if (isBridge((int) worldX / gp.tileSize, (int) worldY / gp.tileSize)) {
             return false;
         }
         return tc.getTile(mapTileNum[(int) worldX / gp.tileSize][(int) worldY / gp.tileSize]).collision || IsBlocked((int) worldX, (int) worldY);
@@ -115,7 +126,7 @@ public class TileManager {
         double bottomY = topY + Hitbox.height - 1;
 
         //true om någon av hörnen inte nuddar en solid tile
-        return !(isSolid(leftX, topY) || isSolid(rightX, topY) || isSolid(leftX, bottomY) || isSolid(rightX, bottomY)) ;
+        return !(isSolid(leftX, topY) || isSolid(rightX, topY) || isSolid(leftX, bottomY) || isSolid(rightX, bottomY));
     }
 
     public Point findFreePosition() {
@@ -129,21 +140,23 @@ public class TileManager {
         }
         return null;
     }
-    private boolean smoothAgainst(int[] smoothAgainst, int tile){ 
+
+    private boolean smoothAgainst(int[] smoothAgainst, int tile) {
         for (int i : smoothAgainst) {
             if (i == tile) {
                 return true;
             }
-        } 
+        }
         return false;
     }
+
     public void smoothMap() {
         int[][] tilesToSwap = new int[mapCol][mapRow];
         int[][] tilesToSmooth = new int[mapCol][mapRow];
         ArrayList<TileSmoothing> smoothingTiles = new ArrayList<>();
-        smoothingTiles.add(new TileSmoothing(1, 3,new int[]{3},24,23,21,22,25,26,27,28));
-        smoothingTiles.add(new TileSmoothing(0, 3,new int[]{3},33,34,35,36,38,37,39,40));
-        smoothingTiles.add(new TileSmoothing(4, 0,new int[]{0},41,42,43,44,45,46,47,48));
+        smoothingTiles.add(new TileSmoothing(1, 3, new int[]{3}, 24, 23, 21, 22, 25, 26, 27, 28));
+        smoothingTiles.add(new TileSmoothing(0, 3, new int[]{3}, 33, 34, 35, 36, 38, 37, 39, 40));
+        smoothingTiles.add(new TileSmoothing(4, 0, new int[]{0}, 41, 42, 43, 44, 45, 46, 47, 48));
         for (int i = 0; i < gp.worldRow; i++) {
             for (int j = 0; j < gp.worldCol; j++) {
                 int currTile = mapTileNum[j][i];
@@ -152,33 +165,33 @@ public class TileManager {
                         continue;
                     }
                     if (j > 0 && j < (gp.worldCol - 1) && i > 0 && i < (gp.worldRow - 1)) {
-                    int[] borders = {
-                        mapTileNum[j - 1][i - 1], //nw : 0
-                        mapTileNum[j + 1][i - 1], //ne : 1
-                        mapTileNum[j - 1][i + 1], //sw : 2
-                        mapTileNum[j + 1][i + 1], //se : 3
-                        mapTileNum[j + 1][i], //e : 4
-                        mapTileNum[j - 1][i], //w : 5
-                        mapTileNum[j][i + 1], //s : 6
-                        mapTileNum[j][i - 1], //n : 7
-                    };
-                    if (smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[6]) && smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[4])) { //north, south, west
-                        tilesToSmooth[j][i] = t.getToTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[6]) && smoothAgainst(t.getSmoothAgainst(), borders[5])) { //north, south, west
-                        tilesToSmooth[j][i] = t.getToTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[6]) && smoothAgainst(t.getSmoothAgainst(), borders[4])) {
-                        tilesToSmooth[j][i] = t.getToTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[6]) && smoothAgainst(t.getSmoothAgainst(), borders[4])) {
-                        tilesToSmooth[j][i] = t.getToTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[4])) {
-                        tilesToSmooth[j][i] = t.getToTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[6])) { //north south
-                        tilesToSmooth[j][i] = t.getToTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[4]) && smoothAgainst(t.getSmoothAgainst(), borders[5])) { //east west
-                        tilesToSmooth[j][i] = t.getToTile();
+                        int[] borders = {
+                            mapTileNum[j - 1][i - 1], //nw : 0
+                            mapTileNum[j + 1][i - 1], //ne : 1
+                            mapTileNum[j - 1][i + 1], //sw : 2
+                            mapTileNum[j + 1][i + 1], //se : 3
+                            mapTileNum[j + 1][i], //e : 4
+                            mapTileNum[j - 1][i], //w : 5
+                            mapTileNum[j][i + 1], //s : 6
+                            mapTileNum[j][i - 1], //n : 7
+                        };
+                        if (smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[6]) && smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[4])) { //north, south, west
+                            tilesToSmooth[j][i] = t.getToTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[6]) && smoothAgainst(t.getSmoothAgainst(), borders[5])) { //north, south, west
+                            tilesToSmooth[j][i] = t.getToTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[6]) && smoothAgainst(t.getSmoothAgainst(), borders[4])) {
+                            tilesToSmooth[j][i] = t.getToTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[6]) && smoothAgainst(t.getSmoothAgainst(), borders[4])) {
+                            tilesToSmooth[j][i] = t.getToTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[4])) {
+                            tilesToSmooth[j][i] = t.getToTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[7]) && smoothAgainst(t.getSmoothAgainst(), borders[6])) { //north south
+                            tilesToSmooth[j][i] = t.getToTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[4]) && smoothAgainst(t.getSmoothAgainst(), borders[5])) { //east west
+                            tilesToSmooth[j][i] = t.getToTile();
+                        }
                     }
                 }
-            }
             }
         }
         for (int z = 0; z < gp.worldRow; z++) {
@@ -193,39 +206,39 @@ public class TileManager {
                 int currTile = mapTileNum[l][k];
                 for (TileSmoothing t : smoothingTiles) {
                     if (currTile != t.getBaseTile()) {
-                    continue;
-                }
-                if (l > 0 && l < (gp.worldCol - 1) && k > 0 && k < (gp.worldRow - 1)) {
-                    int[] borders = {
-                        mapTileNum[l - 1][k - 1], //nw : 0
-                        mapTileNum[l + 1][k - 1], //ne : 1
-                        mapTileNum[l - 1][k + 1], //sw : 2
-                        mapTileNum[l + 1][k + 1], //se : 3
-                        mapTileNum[l + 1][k], //e : 4
-                        mapTileNum[l - 1][k], //w : 5
-                        mapTileNum[l][k + 1], //s : 6
-                        mapTileNum[l][k - 1], //n : 7
-                    };
-                    if (smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[7])) { //west north
-                        tilesToSwap[l][k] = t.getNwTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[4]) && smoothAgainst(t.getSmoothAgainst(), borders[7])) { //east north
-                        tilesToSwap[l][k] = t.getNeTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[4]) && smoothAgainst(t.getSmoothAgainst(), borders[6])) { // east south
-                        tilesToSwap[l][k] = t.getSeTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[6])) { //west south
-                        tilesToSwap[l][k] = t.getSwTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[5])) { //w
-                        tilesToSwap[l][k] = t.getwTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[4])) { //e
-                        tilesToSwap[l][k] = t.geteTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[7])) { //n
-                        tilesToSwap[l][k] = t.getnTile();
-                    } else if (smoothAgainst(t.getSmoothAgainst(), borders[6])) { //s
-                        tilesToSwap[l][k] = t.getsTile();
+                        continue;
+                    }
+                    if (l > 0 && l < (gp.worldCol - 1) && k > 0 && k < (gp.worldRow - 1)) {
+                        int[] borders = {
+                            mapTileNum[l - 1][k - 1], //nw : 0
+                            mapTileNum[l + 1][k - 1], //ne : 1
+                            mapTileNum[l - 1][k + 1], //sw : 2
+                            mapTileNum[l + 1][k + 1], //se : 3
+                            mapTileNum[l + 1][k], //e : 4
+                            mapTileNum[l - 1][k], //w : 5
+                            mapTileNum[l][k + 1], //s : 6
+                            mapTileNum[l][k - 1], //n : 7
+                        };
+                        if (smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[7])) { //west north
+                            tilesToSwap[l][k] = t.getNwTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[4]) && smoothAgainst(t.getSmoothAgainst(), borders[7])) { //east north
+                            tilesToSwap[l][k] = t.getNeTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[4]) && smoothAgainst(t.getSmoothAgainst(), borders[6])) { // east south
+                            tilesToSwap[l][k] = t.getSeTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[5]) && smoothAgainst(t.getSmoothAgainst(), borders[6])) { //west south
+                            tilesToSwap[l][k] = t.getSwTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[5])) { //w
+                            tilesToSwap[l][k] = t.getwTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[4])) { //e
+                            tilesToSwap[l][k] = t.geteTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[7])) { //n
+                            tilesToSwap[l][k] = t.getnTile();
+                        } else if (smoothAgainst(t.getSmoothAgainst(), borders[6])) { //s
+                            tilesToSwap[l][k] = t.getsTile();
+                        }
                     }
                 }
             }
-                }
         }
         for (int z = 0; z < gp.worldRow; z++) {
             for (int y = 0; y < gp.worldCol; y++) {
@@ -262,5 +275,23 @@ public class TileManager {
             }
         }
         return false;
+    }
+
+    public boolean canResourceSpawn(ArrayList<Integer> spawnableTiles, Rectangle spawnArea) {
+        int startCol = (int) spawnArea.getX() / gp.tileSize;
+        int startRow = (int) spawnArea.getY() / gp.tileSize;
+        int endCol = (int) (spawnArea.getX() + spawnArea.getWidth() -1)/gp.tileSize;
+        int endRow = (int) (spawnArea.getY() + spawnArea.getHeight() -1)/gp.tileSize;
+        for (int j = startRow; j <= endRow; j++) {
+            for (int z = startCol; z <= endCol; z++) {
+                Tile selectedTile = getTileNum(z, j);
+                if (!canResourceSpawn(spawnableTiles, selectedTile)) {
+                    System.out.println("spawnable tiles "+spawnableTiles);
+                    System.out.println("nekade tiles: "+selectedTile.name);
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

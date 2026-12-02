@@ -50,8 +50,8 @@ public class WorldSpawn {
         }
     }
 
-    public void generateSpawns(List<Integer> resourceTypes, List<Integer> itemTypes, List<Integer> mobType, int resourceAmount, int itemAmount, int mobAmount) {
-        generateCaveSpawn(1);
+    public void generateSpawns(List<Integer> resourceTypes, List<Integer> itemTypes, List<Integer> mobType, int resourceAmount, int itemAmount, int mobAmount, int caveAmount) {
+        generateCaveSpawn(caveAmount);
         generateItemsSpawns(itemAmount, itemTypes);
         generateResourceSpawns(resourceAmount, resourceTypes);
         generateMobSpawns(mobAmount, mobType);
@@ -98,8 +98,23 @@ public class WorldSpawn {
                 System.out.println("spawn pos null");
                 return null;
             }
-            Tile selectedTile = tm.getTileNum((int) spawn.getX() / 32, (int) spawn.getY() / 32);
+            Tile selectedTile = tm.getTileNum((int) spawn.getX() / gp.tileSize, (int) spawn.getY() / gp.tileSize);
             if (!isOccupied((int) spawn.getX(), (int) spawn.getY()) && tm.canResourceSpawn(spawnableTiles, selectedTile)) {
+                return spawn;
+            }
+        }
+        return null;
+    }
+
+    private Point findSpawnPosition(ArrayList<Integer> spawnableTiles, Rectangle collArea) { //fixa kolla hela resourcens bredd
+        for (int i = 0; i < 500; i++) {
+            Point spawn = tm.findFreePosition();
+            if (spawn == null) {
+                System.out.println("spawn pos null");
+                return null;
+            }
+            Rectangle spawnArea = new Rectangle((int) spawn.getX() + (int) collArea.getX(), (int) spawn.getY() + (int) collArea.getY(), (int) collArea.getWidth(), (int) collArea.getHeight());
+            if (!isOccupied((int) spawn.getX(), (int) spawn.getY()) && tm.canResourceSpawn(spawnableTiles, spawnArea)) {
                 return spawn;
             }
         }
@@ -154,7 +169,7 @@ public class WorldSpawn {
     private void generateResourceSpawns(int amount, List<Integer> resourceTypes) {
         for (int i = 0; i < amount; i++) {
             ResourceType resource = resourceCatalog.getResource(resourceTypes.get(r.nextInt(0, resourceTypes.size())));
-            Point currPoint = findSpawnPosition(resource.spawnableTiles);
+            Point currPoint = findSpawnPosition(resource.spawnableTiles, resource.collArea);
             if (currPoint == null) {
                 System.out.println("no pos for " + resource.name);
                 continue;
@@ -195,9 +210,10 @@ public class WorldSpawn {
     private void generateCaveSpawn(int amount) {
         for (int i = 0; i < amount; i++) {
             StructureType structure = structureCatalog.getStructure(0);
-            Point currPoint = findSpawnPosition(structure.spawnableTiles);
+            Point currPoint = findSpawnPosition(structure.spawnableTiles, structure.collArea);
             if (currPoint == null) {
-                continue;
+                System.out.println("failed pos for cave");
+                currPoint = new Point(50,50);
             }
             System.out.println(currPoint);
             PlacedStructure structureSpawn = new PlacedStructure(structure, currPoint);

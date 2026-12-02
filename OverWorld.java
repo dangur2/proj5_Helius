@@ -20,7 +20,7 @@ public class OverWorld implements Level{
         tileManager.setMapSize(gamePanel.worldCol, gamePanel.worldRow);
         generativeMap();
         tileManager.smoothMap();
-        worldSpawn.generateSpawns(List.of(0,1,2,3,4,5,6), List.of(0,1,2,3,4,5,6,7), List.of(), 40, 100, 0);
+        worldSpawn.generateSpawns(List.of(0,1,2,3,4,5,6), List.of(0,1,2,3,4,5,6,7), List.of(), 40, 100, 0,1);
         generateFlora();
     }
 

@@ -27,7 +27,7 @@ public class ResourceCatalog {
             resource[0].requiredTool = ItemType.PICKAXE;
             resource[0].ySortOffset = 22;
             resource[0].collArea = new Rectangle(2,21,28,9);
-            resource[0].spawnableTiles.addAll(List.of(0,4,18,17,16));
+            resource[0].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
 
             resource[1] = new ResourceType();
             resource[1].name = "copper rock";
@@ -38,7 +38,7 @@ public class ResourceCatalog {
             resource[1].requiredTool = ItemType.PICKAXE;
             resource[1].ySortOffset = 22;
             resource[1].collArea = new Rectangle(2,21,28,8);
-            resource[1].spawnableTiles.addAll(List.of(0,4,18,17,16));
+            resource[1].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
 
             resource[2] = new ResourceType();
             resource[2].name = "tree stump";
@@ -49,7 +49,7 @@ public class ResourceCatalog {
             resource[2].requiredTool = ItemType.AXE;
             resource[2].ySortOffset = 14;
             resource[2].collArea = new Rectangle(4,13,22,15);
-            resource[2].spawnableTiles.addAll(List.of(0,18,17,16));
+            resource[2].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
 
             resource[3] = new ResourceType();
             resource[3].name = "rock2";
@@ -60,7 +60,7 @@ public class ResourceCatalog {
             resource[3].requiredTool = ItemType.PICKAXE;
             resource[3].ySortOffset = 25;
             resource[3].collArea = new Rectangle(2,24,29,7);
-            resource[3].spawnableTiles.addAll(List.of(0,4,18,17,16));
+            resource[3].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
 
             resource[4] = new ResourceType();
             resource[4].name = "tree grown";
@@ -71,7 +71,7 @@ public class ResourceCatalog {
             resource[4].requiredTool = ItemType.AXE;
             resource[4].ySortOffset = 102;
             resource[4].collArea = new Rectangle(5,101,22,15);
-            resource[4].spawnableTiles.addAll(List.of(0,4,18,17,16));
+            resource[4].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
 
             resource[5] = new ResourceType();
             resource[5].name = "cactus";
@@ -80,8 +80,8 @@ public class ResourceCatalog {
             resource[5].health = 1;
             resource[5].image = ImageIO.read(getClass().getResourceAsStream("/assets/GroundResource/cactus_flower.png"));
             resource[5].requiredTool = null;
-            resource[5].ySortOffset = 29;
-            resource[5].collArea = new Rectangle(12,30,8,6);
+            resource[5].ySortOffset = 26;
+            resource[5].collArea = new Rectangle(13,25,8,1);
             resource[5].spawnableTiles.addAll(List.of(3));
 
             resource[6] = new ResourceType();
@@ -93,7 +93,7 @@ public class ResourceCatalog {
             resource[6].requiredTool = ItemType.AXE;
             resource[6].ySortOffset = 102;
             resource[6].collArea = new Rectangle(5,101,22,15);
-            resource[6].spawnableTiles.addAll(List.of(0,4,18,17,16));
+            resource[6].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
 
             resource[7] = new ResourceType();
             resource[7].name = "iron rock";

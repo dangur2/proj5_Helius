@@ -18,7 +18,7 @@ public class Cave implements Level{
         this.random = random;
         
         loadMap();
-        worldSpawn.generateSpawns(List.of(7), List.of(7),List.of(0), 10, 30, 1);
+        worldSpawn.generateSpawns(List.of(7), List.of(7),List.of(0), 10, 30, 1,0);
     }
 
     private void loadMap() {
