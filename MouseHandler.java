@@ -7,6 +7,7 @@ public class MouseHandler implements MouseListener, MouseMotionListener{
 
     private ClickListener active;
     private int x, y;
+    private boolean rightClickPressed = false;
 
     public MouseHandler() {
         
@@ -18,7 +19,6 @@ public class MouseHandler implements MouseListener, MouseMotionListener{
 
     @Override
     public void mouseClicked(MouseEvent e) {
-
     }
 
     @Override
@@ -27,13 +27,14 @@ public class MouseHandler implements MouseListener, MouseMotionListener{
                 active.OnLeftClick(e.getX(), e.getY());
             }
             if (e.getButton() == MouseEvent.BUTTON3) {
+                rightClickPressed = true;
                 active.OnRightClick(e.getX(), e.getY());
             }
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-
+        rightClickPressed = false;
     }
 
     @Override
@@ -48,7 +49,9 @@ public class MouseHandler implements MouseListener, MouseMotionListener{
 
     @Override
     public void mouseDragged(MouseEvent e) {
-
+        x = e.getX();
+        y = e.getY();
+        active.OnHover(e.getX(), e.getY());
     }
 
     @Override
@@ -63,5 +66,9 @@ public class MouseHandler implements MouseListener, MouseMotionListener{
     }
     public int getMy(){
         return y;
+    }
+
+    public boolean isRightClickPressed() {
+        return rightClickPressed;
     }
 }

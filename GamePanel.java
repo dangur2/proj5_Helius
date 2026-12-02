@@ -124,7 +124,7 @@ public class GamePanel extends JPanel implements ClickListener {
             player.updateTarget(mouseHandler.getMx(), mouseHandler.getMy(), camera.getTx(), camera.getTy(), hudView.getSelectedItem());
             player.updateAttack();
             camera.follow(player);
-            currWorldSpawn.handleCollision(player, kh.isePressed(), this, mouseHandler.getMx(), mouseHandler.getMy());
+            currWorldSpawn.handleCollision(player, this, mouseHandler.getMx()+(int)camera.getTx(), mouseHandler.getMy()+(int)camera.getTy(), mouseHandler.isRightClickPressed());
             currWorldSpawn.tick(dt);
         }
         repaint();

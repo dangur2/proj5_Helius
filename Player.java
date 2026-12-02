@@ -220,7 +220,7 @@ public class Player extends Entity {
 
     public void setStartingValues(TileManager currTileManager) {
         Point spawnPoint = currTileManager.findFreePosition();
-        speed = 850; //150 default
+        speed = 150; //150 default
         x = spawnPoint.x;
         y = spawnPoint.y;
         playerCollision = true;
@@ -497,7 +497,7 @@ public class Player extends Entity {
         if (previewToolHit) {
             g2.drawImage(tileHighLight, targetCol * gp.tileSize - (int) camera.getTx(), targetRow * gp.tileSize - (int) camera.getTy(), null);
         }
-        g2.drawRect((int) getCollison().getX() - (int) camera.getTx(), (int) getCollison().getY() - (int) camera.getTy(), (int) getCollison().getWidth(), (int) getCollison().getHeight());
+        // g2.drawRect((int) getCollison().getX() - (int) camera.getTx(), (int) getCollison().getY() - (int) camera.getTy(), (int) getCollison().getWidth(), (int) getCollison().getHeight());
 
     }
 
@@ -506,7 +506,7 @@ public class Player extends Entity {
     }
 
     public Rectangle getCollison() {
-        return new Rectangle((int) x + collArea.x, (int) y + collArea.y, playerSizeX, playerSizeY);
+        return new Rectangle((int) x + collArea.x, (int) y + collArea.y, (int) collArea.getWidth(), (int) collArea.getHeight());
     }
 
     public double getX() {

@@ -1,5 +1,4 @@
 
-import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
@@ -273,9 +272,9 @@ public class WorldSpawn {
         resourceDrop.add(new PlacedItem(furniture.getFurniture().drop, new Point(dropCol * 32 + r.nextInt(-32, 32), dropRow * 32 + r.nextInt(-32, 32))));
     }
 
-    public boolean handleCollision(Player player, boolean ePressed, GamePanel gp, int mouseX, int mouseY) {
+    public boolean handleCollision(Player player, GamePanel gp, int mouseX, int mouseY, boolean isRightClickPressed) {
         for (PlacedItem i : groundItemsSpawn) {
-            if (i.getBounds().intersects(player.getCollison()) && ePressed) {
+            if (i.getBounds().intersects(player.getCollison()) && isHoverGroundItem(mouseX, mouseY) && isRightClickPressed) {
                 gp.playSound(SoundEffect.PICKUP);
                 player.getInventory().addCopyOf(i.getItem());
                 groundItemsSpawn.remove(i);
@@ -340,10 +339,10 @@ public class WorldSpawn {
         }
         for (PlacedItem i : groundItemsSpawn) {
             g2.drawImage(i.getItem().getHeldIcon(), (int) i.getBounds().getX() - (int) camera.getTx(), (int) i.getBounds().getY() - (int) camera.getTy(), null);
-            g2.setColor(Color.red);
-            g2.drawRect((int) i.getBounds().getX() - (int) camera.getTx(), (int) i.getBounds().getY() - (int)camera.getTy(), (int) i.getBounds().getWidth(), (int) i.getBounds().getHeight());
-            g2.setColor(Color.blue);
-            g2.drawRect((int) i.getCollArea().getX() - (int) camera.getTx(), (int) i.getCollArea().getY() - (int)camera.getTy(), (int) i.getCollArea().getWidth(), (int) i.getCollArea().getHeight());
+            // g2.setColor(Color.red);
+            // g2.drawRect((int) i.getBounds().getX() - (int) camera.getTx(), (int) i.getBounds().getY() - (int)camera.getTy(), (int) i.getBounds().getWidth(), (int) i.getBounds().getHeight());
+            // g2.setColor(Color.blue);
+            // g2.drawRect((int) i.getCollArea().getX() - (int) camera.getTx(), (int) i.getCollArea().getY() - (int)camera.getTy(), (int) i.getCollArea().getWidth(), (int) i.getCollArea().getHeight());
         }
     }
 }
