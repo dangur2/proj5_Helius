@@ -91,7 +91,7 @@ public class WorldSpawn {
         return false;
     }
 
-    private Point findSpawnPosition(ArrayList<Integer> spawnableTiles) { //fixa kolla hela resourcens bredd
+    private Point findSpawnPosition(ArrayList<TileType> spawnableTiles) { //fixa kolla hela resourcens bredd
         for (int i = 0; i < 500; i++) {
             Point spawn = tm.findFreePosition();
             if (spawn == null) {
@@ -106,7 +106,7 @@ public class WorldSpawn {
         return null;
     }
 
-    private Point findSpawnPosition(ArrayList<Integer> spawnableTiles, Rectangle collArea) { //fixa kolla hela resourcens bredd
+    private Point findSpawnPosition(ArrayList<TileType> spawnableTiles, Rectangle collArea) { //fixa kolla hela resourcens bredd
         for (int i = 0; i < 500; i++) {
             Point spawn = tm.findFreePosition();
             if (spawn == null) {
@@ -200,7 +200,6 @@ public class WorldSpawn {
         for (int i = 0; i < itemTypes.size(); i++) {
             currSum += randomSpawnCatalog.getItem(itemTypes.get(i)).spawnWeigth;
             if (randomWeight < currSum) {
-                // System.out.println("spawning item "+randomSpawnCatalog.getItem(itemTypes.get(i)).item.getItemName());
                 return randomSpawnCatalog.getItem(itemTypes.get(i));
             }
         }
@@ -317,7 +316,11 @@ public class WorldSpawn {
         }
         return false;
     }
-
+    public void clearCave(){
+        spawnedMob.clear();
+        groundItemsSpawn.clear();
+        groundResourceSpawn.clear();
+    }
     public Chest getChest() {
         if (selectedFurniture != null) {
             return selectedFurniture.CurrentChest();

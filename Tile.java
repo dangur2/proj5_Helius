@@ -9,4 +9,5 @@ public class Tile {
     public ItemType requiredTool;
     public int health;
     public int setTile;
+    public TileType tileType;
 }

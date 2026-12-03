@@ -12,5 +12,5 @@ public class ResourceType {
     public ItemType requiredTool;
     public int ySortOffset;
     public Rectangle collArea;
-    public ArrayList<Integer> spawnableTiles = new ArrayList<>();
+    public ArrayList<TileType> spawnableTiles = new ArrayList<>();
 }

@@ -19,6 +19,6 @@ public class EntityMob {
     public BufferedImage idle1,idle2,idle3,idle4,left1,left2,left3,left4,right1,right2,right3,right4;
     public List<Item> mobDrops = new ArrayList<>();
     public int dropQuantity;
-    public ArrayList<Integer> spawnableTiles = new ArrayList<>();
+    public ArrayList<TileType> spawnableTiles = new ArrayList<>();
     public int ySort;
 }

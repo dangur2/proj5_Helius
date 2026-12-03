@@ -11,7 +11,7 @@ public class ResourceCatalog {
     private final ItemCatalog itemCatalog;
 
     public ResourceCatalog(ItemCatalog itemCatalog) {
-        resource = new ResourceType[8];
+        resource = new ResourceType[9];
         this.itemCatalog = itemCatalog;
         loadGroundResources();
     }
@@ -27,7 +27,7 @@ public class ResourceCatalog {
             resource[0].requiredTool = ItemType.PICKAXE;
             resource[0].ySortOffset = 22;
             resource[0].collArea = new Rectangle(2,21,28,9);
-            resource[0].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
+            resource[0].spawnableTiles.addAll(List.of(TileType.DIRT, TileType.GRASS));
 
             resource[1] = new ResourceType();
             resource[1].name = "copper rock";
@@ -38,7 +38,7 @@ public class ResourceCatalog {
             resource[1].requiredTool = ItemType.PICKAXE;
             resource[1].ySortOffset = 22;
             resource[1].collArea = new Rectangle(2,21,28,8);
-            resource[1].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
+            resource[1].spawnableTiles.addAll(List.of(TileType.GRASS,TileType.DIRT));
 
             resource[2] = new ResourceType();
             resource[2].name = "tree stump";
@@ -49,7 +49,7 @@ public class ResourceCatalog {
             resource[2].requiredTool = ItemType.AXE;
             resource[2].ySortOffset = 14;
             resource[2].collArea = new Rectangle(4,13,22,15);
-            resource[2].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
+            resource[2].spawnableTiles.addAll(List.of(TileType.DIRT, TileType.GRASS));
 
             resource[3] = new ResourceType();
             resource[3].name = "rock2";
@@ -60,7 +60,7 @@ public class ResourceCatalog {
             resource[3].requiredTool = ItemType.PICKAXE;
             resource[3].ySortOffset = 25;
             resource[3].collArea = new Rectangle(2,24,29,7);
-            resource[3].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
+            resource[3].spawnableTiles.addAll(List.of(TileType.DIRT, TileType.GRASS));
 
             resource[4] = new ResourceType();
             resource[4].name = "tree grown";
@@ -71,7 +71,7 @@ public class ResourceCatalog {
             resource[4].requiredTool = ItemType.AXE;
             resource[4].ySortOffset = 102;
             resource[4].collArea = new Rectangle(5,101,22,15);
-            resource[4].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
+            resource[4].spawnableTiles.addAll(List.of(TileType.DIRT, TileType.GRASS));
 
             resource[5] = new ResourceType();
             resource[5].name = "cactus";
@@ -82,7 +82,7 @@ public class ResourceCatalog {
             resource[5].requiredTool = null;
             resource[5].ySortOffset = 26;
             resource[5].collArea = new Rectangle(13,25,8,1);
-            resource[5].spawnableTiles.addAll(List.of(3));
+            resource[5].spawnableTiles.addAll(List.of(TileType.SAND));
 
             resource[6] = new ResourceType();
             resource[6].name = "tree grown2";
@@ -93,18 +93,29 @@ public class ResourceCatalog {
             resource[6].requiredTool = ItemType.AXE;
             resource[6].ySortOffset = 102;
             resource[6].collArea = new Rectangle(5,101,22,15);
-            resource[6].spawnableTiles.addAll(List.of(0,4,18,17,16,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48));
+            resource[6].spawnableTiles.addAll(List.of(TileType.DIRT, TileType.GRASS));
 
             resource[7] = new ResourceType();
             resource[7].name = "iron rock";
             resource[7].drop = new Item(itemCatalog.getItem(24));
             resource[7].dropAmount = r.nextInt(2,5);
-            resource[7].health = 20;
+            resource[7].health = 25;
             resource[7].image = ImageIO.read(getClass().getResourceAsStream("/assets/GroundResource/iron_resource.png"));
             resource[7].requiredTool = ItemType.PICKAXE;
             resource[7].ySortOffset = 22;
             resource[7].collArea = new Rectangle(2,21,28,8);
-            resource[7].spawnableTiles.addAll(List.of(50));
+            resource[7].spawnableTiles.addAll(List.of(TileType.CAVE));
+
+            resource[8] = new ResourceType();
+            resource[8].name = "coal rock";
+            resource[8].drop = new Item(itemCatalog.getItem(32));
+            resource[8].dropAmount = r.nextInt(1,4);
+            resource[8].health = 15;
+            resource[8].image = ImageIO.read(getClass().getResourceAsStream("/assets/GroundResource/coal_resource.png"));
+            resource[8].requiredTool = ItemType.PICKAXE;
+            resource[8].ySortOffset = 22;
+            resource[8].collArea = new Rectangle(2,21,28,8);
+            resource[8].spawnableTiles.addAll(List.of(TileType.CAVE));
 
         } catch (Exception e) {
             e.printStackTrace();

@@ -12,6 +12,9 @@ public class TileCatalog {
     public Tile getTile(int x){
         return tile[x];
     }
+    public TileType getTileType(int x){
+        return tile[x].tileType;
+    }
 
     private void setTiles() {
         try {
@@ -22,6 +25,7 @@ public class TileCatalog {
             tile[0].setTile = 4;
             tile[0].health = 1;
             tile[0].name = "grass";
+            tile[0].tileType = TileType.GRASS;
 
             tile[1] = new Tile();
             tile[1].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/water_tile.png"));
@@ -30,6 +34,7 @@ public class TileCatalog {
             tile[1].setTile = 1;
             tile[1].health = 0;
             tile[1].name = "water";
+            tile[1].tileType = TileType.WATER;
 
             tile[2] = new Tile();
             tile[2].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/brick_tile.png"));
@@ -46,6 +51,7 @@ public class TileCatalog {
             tile[3].setTile = 6;
             tile[3].health = 0;
             tile[3].name = "sand";
+            tile[3].tileType = TileType.SAND;
 
             tile[4] = new Tile();
             tile[4].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tile.png"));
@@ -54,6 +60,7 @@ public class TileCatalog {
             tile[4].setTile = 5;
             tile[4].health = 0;
             tile[4].name = "dirt";
+            tile[4].tileType = TileType.DIRT;
 
             tile[5] = new Tile();
             tile[5].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dugdirt_tile.png"));
@@ -62,6 +69,7 @@ public class TileCatalog {
             tile[5].setTile = 5;
             tile[5].health = 0;
             tile[5].name = "dugdirt";
+            tile[5].tileType = TileType.DIRT;
 
             tile[6] = new Tile();
             tile[6].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dugsand_tile.png"));
@@ -70,6 +78,7 @@ public class TileCatalog {
             tile[6].setTile = 6;
             tile[6].health = 0;
             tile[6].name = "dugsand";
+            tile[6].tileType = TileType.SAND;
 
             tile[7] = new Tile();
             tile[7].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/rose_flower.png"));
@@ -190,6 +199,7 @@ public class TileCatalog {
             tile[21].setTile = 1;
             tile[21].health = 0;
             tile[21].name = "sandE";
+            tile[21].tileType = TileType.WATER;
 
             tile[22] = new Tile();
             tile[22].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/sand_tileW.png"));
@@ -198,6 +208,7 @@ public class TileCatalog {
             tile[22].setTile = 1;
             tile[22].health = 0;
             tile[22].name = "sandW";
+            tile[22].tileType = TileType.WATER;
 
             tile[23] = new Tile();
             tile[23].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/sand_tileS.png"));
@@ -206,6 +217,7 @@ public class TileCatalog {
             tile[23].setTile = 1;
             tile[23].health = 0;
             tile[23].name = "sandS";
+            tile[23].tileType = TileType.WATER;
 
             tile[24] = new Tile();
             tile[24].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/sand_tileN.png"));
@@ -214,6 +226,7 @@ public class TileCatalog {
             tile[24].setTile = 1;
             tile[24].health = 0;
             tile[24].name = "sandN";
+            tile[24].tileType = TileType.WATER;
 
             tile[25] = new Tile();
             tile[25].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/sand_tileNE.png"));
@@ -222,6 +235,7 @@ public class TileCatalog {
             tile[25].setTile = 1;
             tile[25].health = 0;
             tile[25].name = "sandNE";
+            tile[25].tileType = TileType.WATER;
 
             tile[26] = new Tile();
             tile[26].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/sand_tileNW.png"));
@@ -230,6 +244,7 @@ public class TileCatalog {
             tile[26].setTile = 1;
             tile[26].health = 0;
             tile[26].name = "sandNW";
+            tile[26].tileType = TileType.WATER;
 
             tile[27] = new Tile();
             tile[27].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/sand_tileSE.png"));
@@ -238,6 +253,7 @@ public class TileCatalog {
             tile[27].setTile = 1;
             tile[27].health = 0;
             tile[27].name = "sandSE";
+            tile[27].tileType = TileType.WATER;
 
             tile[28] = new Tile();
             tile[28].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/sand_tileSW.png"));
@@ -246,6 +262,7 @@ public class TileCatalog {
             tile[28].setTile = 1;
             tile[28].health = 0;
             tile[28].name = "sandSW";
+            tile[28].tileType = TileType.WATER;
 
             tile[29] = new Tile();
             tile[29].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/water_tile2.png"));
@@ -254,6 +271,7 @@ public class TileCatalog {
             tile[29].setTile = 1;
             tile[29].health = 0;
             tile[29].name = "water2";
+            tile[29].tileType = TileType.WATER;
 
             tile[30] = new Tile();
             tile[30].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/shell_decal1.png"));
@@ -286,6 +304,7 @@ public class TileCatalog {
             tile[33].setTile = 1;
             tile[33].health = 0;
             tile[33].name = "grassN";
+            tile[33].tileType = TileType.GRASS;
 
             tile[34] = new Tile();
             tile[34].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/grass_tileS.png"));
@@ -294,6 +313,7 @@ public class TileCatalog {
             tile[34].setTile = 1;
             tile[34].health = 0;
             tile[34].name = "grassS";
+            tile[34].tileType = TileType.GRASS;
 
             tile[35] = new Tile();
             tile[35].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/grass_tileE.png"));
@@ -302,6 +322,7 @@ public class TileCatalog {
             tile[35].setTile = 1;
             tile[35].health = 0;
             tile[35].name = "grassE";
+            tile[35].tileType = TileType.GRASS;
 
             tile[36] = new Tile();
             tile[36].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/grass_tileW.png"));
@@ -310,6 +331,7 @@ public class TileCatalog {
             tile[36].setTile = 1;
             tile[36].health = 0;
             tile[36].name = "grassW";
+            tile[36].tileType = TileType.GRASS;
 
             tile[37] = new Tile();
             tile[37].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/grass_tileNW.png"));
@@ -318,6 +340,7 @@ public class TileCatalog {
             tile[37].setTile = 1;
             tile[37].health = 0;
             tile[37].name = "grassNW";
+            tile[37].tileType = TileType.GRASS;
 
             tile[38] = new Tile();
             tile[38].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/grass_tileNE.png"));
@@ -326,6 +349,7 @@ public class TileCatalog {
             tile[38].setTile = 1;
             tile[38].health = 0;
             tile[38].name = "grassNE";
+            tile[38].tileType = TileType.GRASS;
 
             tile[39] = new Tile();
             tile[39].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/grass_tileSE.png"));
@@ -334,6 +358,7 @@ public class TileCatalog {
             tile[39].setTile = 1;
             tile[39].health = 0;
             tile[39].name = "grassSE";
+            tile[39].tileType = TileType.GRASS;
 
             tile[40] = new Tile();
             tile[40].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/grass_tileSW.png"));
@@ -342,6 +367,7 @@ public class TileCatalog {
             tile[40].setTile = 1;
             tile[40].health = 0;
             tile[40].name = "grassSW";
+            tile[40].tileType = TileType.GRASS;
 
             tile[41] = new Tile();
             tile[41].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tileN.png"));
@@ -350,6 +376,7 @@ public class TileCatalog {
             tile[41].setTile = 1;
             tile[41].health = 0;
             tile[41].name = "dirtN";
+            tile[41].tileType = TileType.DIRT;
 
             tile[42] = new Tile();
             tile[42].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tileS.png"));
@@ -358,6 +385,7 @@ public class TileCatalog {
             tile[42].setTile = 1;
             tile[42].health = 0;
             tile[42].name = "dirtS";
+            tile[42].tileType = TileType.DIRT;
 
             tile[43] = new Tile();
             tile[43].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tileE.png"));
@@ -366,6 +394,7 @@ public class TileCatalog {
             tile[43].setTile = 1;
             tile[43].health = 0;
             tile[43].name = "dirtE";
+            tile[43].tileType = TileType.DIRT;
 
             tile[44] = new Tile();
             tile[44].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tileW.png"));
@@ -374,6 +403,7 @@ public class TileCatalog {
             tile[44].setTile = 1;
             tile[44].health = 0;
             tile[44].name = "dirtW";
+            tile[44].tileType = TileType.DIRT;
 
             tile[45] = new Tile();
             tile[45].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tileNE.png"));
@@ -382,6 +412,7 @@ public class TileCatalog {
             tile[45].setTile = 1;
             tile[45].health = 0;
             tile[45].name = "dirtNE";
+            tile[45].tileType = TileType.DIRT;
 
             tile[46] = new Tile();
             tile[46].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tileNW.png"));
@@ -390,6 +421,7 @@ public class TileCatalog {
             tile[46].setTile = 1;
             tile[46].health = 0;
             tile[46].name = "dirtNW";
+            tile[46].tileType = TileType.DIRT;
 
             tile[47] = new Tile();
             tile[47].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tileSE.png"));
@@ -398,6 +430,7 @@ public class TileCatalog {
             tile[47].setTile = 1;
             tile[47].health = 0;
             tile[47].name = "dirtSE";
+            tile[47].tileType = TileType.DIRT;
 
             tile[48] = new Tile();
             tile[48].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/dirt_tileSW.png"));
@@ -406,6 +439,7 @@ public class TileCatalog {
             tile[48].setTile = 1;
             tile[48].health = 0;
             tile[48].name = "dirtSW";
+            tile[48].tileType = TileType.DIRT;
 
             tile[49] = new Tile();
             tile[49].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/bridge_tile.png"));
@@ -414,6 +448,7 @@ public class TileCatalog {
             tile[49].setTile = 1;
             tile[49].health = 0;
             tile[49].name = "bridge";
+            tile[49].tileType = TileType.DIRT;
 
             tile[50] = new Tile();
             tile[50].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/caveStone.png"));
@@ -422,6 +457,7 @@ public class TileCatalog {
             tile[50].setTile = 1;
             tile[50].health = 0;
             tile[50].name = "caveFloor";
+            tile[50].tileType = TileType.CAVE;
 
             tile[51] = new Tile();
             tile[51].image = ImageIO.read(getClass().getResourceAsStream("/assets/Tiles/caveWall.png"));

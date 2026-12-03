@@ -171,27 +171,48 @@ public class HudView {
                 return;
             }
             String itemDescription = item.getHoverDescription();
-
+            String[] descLines = itemDescription.split("\n");
             g2.setFont(new Font("MONOSPACED", Font.BOLD, 15));
             FontMetrics textSize = g2.getFontMetrics();
-            int textWidth = Math.max(textSize.stringWidth(item.getItemName()), textSize.stringWidth(itemDescription));
-            int textHeight = textSize.getHeight();
+
+            int nameWidth = textSize.stringWidth(item.getItemName());
+            int descWidth = 0;
+            int lineHeight = textSize.getHeight();
+            for (String line : descLines) {
+                descWidth = Math.max(descWidth, textSize.stringWidth(line));
+            }
+            int TextWidth = Math.max(nameWidth, descWidth);
+            int descHeight = descLines.length * 10;
+            int displayHeight = lineHeight + descHeight + 5;
+            int displayWidth = TextWidth + 20;
+            int displayX = hoverX - 25 + hoverDisplayX / 2;
+            int displayY = hoverY - hoverDisplayY;
+            int textPadding = 5;
             g2.setColor(Color.black);
-            g2.fillRoundRect((hoverX - 46 + hoverDisplayX / 2), (hoverY - hoverDisplayY / 2) - 46, textWidth + 17, (textHeight + 1) * 2, 9, 9);
+            g2.fillRoundRect(displayX-1, displayY-1, displayWidth+2, displayHeight+2, 9, 9);
             g2.setColor(new Color(36, 33, 52, 230));
-            g2.fillRoundRect((hoverX - 45 + hoverDisplayX / 2), (hoverY - hoverDisplayY / 2) - 45, textWidth + 15, (textHeight) * 2, 9, 9);
+            g2.fillRoundRect(displayX, displayY, displayWidth, displayHeight, 9, 9);
+
+            int currY = displayY + 15;
 
             //3d text, item name
             g2.setColor(Color.black);
-            g2.drawString(item.getItemName(), hoverX - 40 + hoverDisplayX / 2, hoverY - 12 - hoverDisplayY);
+            g2.drawString(item.getItemName(), displayX + textPadding, currY);
             g2.setColor(Color.white);
-            g2.drawString(item.getItemName(), hoverX - 39 + hoverDisplayX / 2, hoverY - 12 - hoverDisplayY);
+            g2.drawString(item.getItemName(), displayX + 1 + textPadding, currY);
+
+            currY += 5;
 
             //3d text, item use
-            g2.setColor(Color.black);
-            g2.drawString(itemDescription, hoverX - 40 + hoverDisplayX / 2, hoverY + 5 - hoverDisplayY);
-            g2.setColor(Color.white);
-            g2.drawString(itemDescription, hoverX - 39 + hoverDisplayX / 2, hoverY + 5 - hoverDisplayY);
+            for (String line : descLines) {
+                currY += 10;
+
+                g2.setColor(Color.black);
+                g2.drawString(line, displayX + textPadding, currY);
+                g2.setColor(Color.white);
+                g2.drawString(line, displayX + 1 + textPadding, currY);
+            }
+            
         }
         if (hoveringItem) {
             g2.drawImage(itemPickup, hoverX+10, hoverY+10,null);

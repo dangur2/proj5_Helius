@@ -9,5 +9,5 @@ public class StructureType {
     public Rectangle collArea;
     public Rectangle enterArea;
     public int ySortOffset;
-    public ArrayList<Integer> spawnableTiles = new ArrayList<>();
+    public ArrayList<TileType> spawnableTiles = new ArrayList<>();
 }

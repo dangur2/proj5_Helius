@@ -28,6 +28,7 @@ public class LevelManager {
         if (level == LevelType.OVERWORLD) {
             player.returnPosition();
             camera.setWorldSize(overWorld.getCurrTileManager().getWorldSizeX()*gamePanel.tileSize, overWorld.getCurrTileManager().getWorldSizeY()*gamePanel.tileSize);
+            cave.loadResources();
         }
         setLevel(level);
     }

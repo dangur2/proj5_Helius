@@ -27,7 +27,7 @@ public class PlayerHealthView {
         //healthbar + 3d text
         double fillHealth = ((double) playerHealth / 100) * (double) 146;
         g2.drawImage(healthBarSprite, 10, 20,null);
-        g2.setColor(new Color(255, 0, 0));
+        g2.setColor(new Color(255, 0, 55));
         g2.fillRect(12, 22, (int) fillHealth, 18);
 
         g2.setColor(Color.black);
@@ -38,7 +38,7 @@ public class PlayerHealthView {
         //staminabar + 3d text
         double fillStamina = ((double) playerStamina / 100) * (double) 146;
         g2.drawImage(staminaBarSprite, 10, 60,null);
-        g2.setColor(new Color(55, 255, 0));
+        g2.setColor(new Color(55, 0, 255));
         g2.fillRect(12, 62, (int) fillStamina, 18);
 
         g2.setColor(Color.black);

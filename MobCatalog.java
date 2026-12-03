@@ -32,9 +32,9 @@ public class MobCatalog {
             mob[0].idle2 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/hog_idle2.png"));
             mob[0].idle3 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/hog_idle3.png"));
             mob[0].idle4 = ImageIO.read(getClass().getResourceAsStream("/assets/Animation/hog_idle4.png"));
-            mob[0].mobDrops = List.of(itemCatalog.getItem(31)); //unikt svärd/unik iron/ben?
+            mob[0].mobDrops = List.of(itemCatalog.getItem(31), itemCatalog.getItem(33)); //unikt svärd/unik iron/ben?
             mob[0].dropQuantity = 1;
-            mob[0].spawnableTiles.addAll(List.of(50));
+            mob[0].spawnableTiles.addAll(List.of(TileType.CAVE));
             mob[0].ySort = 14;
             mob[0].aggroRange = 256;
             mob[0].attackRange = 32;

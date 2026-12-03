@@ -268,16 +268,16 @@ public class TileManager {
         }
     }
 
-    public boolean canResourceSpawn(ArrayList<Integer> spawnableTiles, Tile selectedTile) {
-        for (int i : spawnableTiles) {
-            if (tc.getTile(i) == selectedTile) {
+    public boolean canResourceSpawn(ArrayList<TileType> spawnableTiles, Tile selectedTile) {
+        for (TileType i : spawnableTiles) {
+            if (selectedTile.tileType == i) {
                 return true;
             }
         }
         return false;
     }
 
-    public boolean canResourceSpawn(ArrayList<Integer> spawnableTiles, Rectangle spawnArea) {
+    public boolean canResourceSpawn(ArrayList<TileType> spawnableTiles, Rectangle spawnArea) {
         int startCol = (int) spawnArea.getX() / gp.tileSize;
         int startRow = (int) spawnArea.getY() / gp.tileSize;
         int endCol = (int) (spawnArea.getX() + spawnArea.getWidth() -1)/gp.tileSize;

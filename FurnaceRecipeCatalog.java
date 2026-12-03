@@ -8,8 +8,8 @@ public class FurnaceRecipeCatalog {
     }
 
     private void loadRecipes() {
-        furnaceRecipe[0] = new FurnaceRecipe(itemCatalog.getByName("Copper nugget"), 1, itemCatalog.getByName("Stick"), 5, itemCatalog.getByName("Copper bar"), 5);
-        furnaceRecipe[1] = new FurnaceRecipe(itemCatalog.getByName("Iron nugget"), 1, itemCatalog.getByName("Stick"), 5, itemCatalog.getByName("Iron bar"), 10);
+        furnaceRecipe[0] = new FurnaceRecipe(itemCatalog.getByName("Copper nugget"), 1, itemCatalog.getByName("Coal"), 1, itemCatalog.getByName("Copper bar"), 5);
+        furnaceRecipe[1] = new FurnaceRecipe(itemCatalog.getByName("Iron nugget"), 1, itemCatalog.getByName("Coal"), 1, itemCatalog.getByName("Iron bar"), 10);
     }
 
     public FurnaceRecipe getRecipe(int x){
