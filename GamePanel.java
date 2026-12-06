@@ -210,7 +210,7 @@ public class GamePanel extends JPanel implements ClickListener {
     @Override
     public void OnScroll(int x) {
         if (!inventoryViewManager.currentlyDrawing()) {
-            scrollNum += x;
+            scrollNum = hudView.getSelectedSlot() + x;
             if (scrollNum > 8) {
                 scrollNum = 0;
             } else if (scrollNum < 0) {
