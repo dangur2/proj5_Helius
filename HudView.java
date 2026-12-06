@@ -53,6 +53,9 @@ public class HudView {
         }
         //använder en item och om den har heal, så healar den för den mängden och spelar ett ljud
         if (useTooltip.get(selectedSlot).contains(x, y) && showTooltip) {
+            if (player.getInventory().getItem(selectedSlot) == null) {
+                return;
+            }
             if (player.getInventory().getItem(selectedSlot).getItemType() == ItemType.CONSUMABLE) {
                 int heal = player.getInventory().useItem(selectedSlot);
                 gp.playSound(SoundEffect.EAT);

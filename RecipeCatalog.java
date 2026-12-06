@@ -81,7 +81,7 @@ public class RecipeCatalog {
             recipe[6].craftedItem = new Item(itemCatalog.getItem(15));
             recipe[6].itemDescription = "Can be placed";
             recipe[6].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(7),8));
-            recipe[6].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(8),1));
+            recipe[6].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(8),3));
             recipe[6].amount = 1;
 
             recipe[7] = new ItemRecipe();
@@ -90,7 +90,7 @@ public class RecipeCatalog {
             recipe[7].name = "Chest";
             recipe[7].craftedItem = new Item(itemCatalog.getItem(16));
             recipe[7].itemDescription = "Can be placed";
-            recipe[7].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(6),8));
+            recipe[7].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(8),8));
             recipe[7].itemRequirement.add(new RecipeIngredient(itemCatalog.getItem(9),3));
             recipe[7].amount = 1;
 

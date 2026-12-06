@@ -11,7 +11,7 @@ public class PlacedItem {
     public PlacedItem(Item item, Point2D location){
         this.item = item;
         this.bounds = new Rectangle((int) location.getX(), (int) location.getY(), 32,32);
-        this.collArea = new Rectangle((int) location.getX()+8, (int) location.getY()+8, 16,16);
+        this.collArea = new Rectangle((int) location.getX()+4, (int) location.getY()+4, 24,24);
     }
 
     public Item getItem() {

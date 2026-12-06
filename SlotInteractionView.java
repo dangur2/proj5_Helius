@@ -11,6 +11,7 @@ public class SlotInteractionView {
     private Inventory inventory;
     private Chest chest;
     private final InventoryViewManager inventoryViewManager;
+    private final Font hoverFont = new Font("MONOSPACED", Font.BOLD, 15);
     public SlotInteractionView(InventoryViewManager inventoryViewManager){
         this.inventoryViewManager = inventoryViewManager;
     }
@@ -53,7 +54,7 @@ public class SlotInteractionView {
             }
             String itemDescription = item.getHoverDescription();
             String[] descLines = itemDescription.split("\n");
-            g2.setFont(new Font("MONOSPACED", Font.BOLD, 15));
+            g2.setFont(hoverFont);
             FontMetrics textSize = g2.getFontMetrics();
 
             int nameWidth = textSize.stringWidth(item.getItemName());
@@ -61,7 +62,7 @@ public class SlotInteractionView {
             int mouseWidth = leftClickIcon.getWidth() + rightClickIcon.getWidth() + 70;
             for (String line : descLines) {
                 descWidth = Math.max(descWidth, textSize.stringWidth(line));
-            }
+                }
             int TextWidth = Math.max(mouseWidth, Math.max(nameWidth, descWidth));
             
             int lineHeight = textSize.getHeight();
@@ -98,7 +99,7 @@ public class SlotInteractionView {
             int mouseY = displayY + displayHeight - mouseHeight - 10;
             //mousebuttons
             g2.drawImage(leftClickIcon, displayX + textPadding, mouseY + textPadding, null);
-            g2.drawImage(leftClickIcon, displayX + textPadding + 60, mouseY+ textPadding, null);
+            g2.drawImage(rightClickIcon, displayX + textPadding + 60, mouseY+ textPadding, null);
             //mousebuttontext
             g2.setColor(Color.black);
             g2.drawString("All", displayX + textPadding + 10, mouseY+15);
@@ -121,7 +122,7 @@ public class SlotInteractionView {
             //highlight item
             g2.drawImage(highlight, (int) list.get(hoverSlot).getX()+ 7, (int) list.get(hoverSlot).getY()+5, 32 , 32, null);
 
-            g2.setFont(new Font("MONOSPACED", Font.BOLD, 15));
+            g2.setFont(hoverFont);
             FontMetrics textSize = g2.getFontMetrics();
             
             int textWidth = Math.max(textSize.stringWidth(item.name),textSize.stringWidth(itemDescription));
@@ -156,7 +157,7 @@ public class SlotInteractionView {
             }
 
             //3d text, item name
-            g2.setFont(new Font("MONOSPACED", Font.BOLD, 15));
+            g2.setFont(hoverFont);
             g2.setColor(Color.black);
             g2.drawString(item.name, inventoryViewManager.getHoverX() - 20 + hoverDisplayX / 2, inventoryViewManager.getHoverY() + 72 - hoverDisplayY);
             g2.setColor(Color.white);

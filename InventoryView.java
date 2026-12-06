@@ -54,7 +54,7 @@ public class InventoryView {
         try {
             itemSlot = ImageIO.read(getClass().getResourceAsStream("/assets/Background/itemSlot.png"));
             leftClickIcon = ImageIO.read(getClass().getResourceAsStream("/assets/Background/leftClickIcon.png"));
-            rightClickIcon = ImageIO.read(getClass().getResourceAsStream("/assets/Background/RightClickIcon.png"));
+            rightClickIcon = ImageIO.read(getClass().getResourceAsStream("/assets/Background/rightClickIcon.png"));
         } catch (Exception e) {
         }
     }

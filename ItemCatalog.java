@@ -4,7 +4,7 @@ public class ItemCatalog {
     private final Item[] item;
 
     public ItemCatalog() {
-        item = new Item[34];
+        item = new Item[35];
         loadItems();
     }
 
@@ -44,6 +44,7 @@ public class ItemCatalog {
             item[31] = new Item("Bones", ItemType.MATERIAL, "/assets/Resource/bones.png", "/assets/Resource/bones.png", 1, 0, 0);
             item[32] = new Item("Coal", ItemType.MATERIAL, "/assets/Resource/coalOre.png", "/assets/Resource/coalOre_floor.png", 1, 0, 1);
             item[33] = new Item("Hog steak", ItemType.CONSUMABLE, "/assets/Resource/hogSteak.png", "/assets/Resource/hogSteak.png", 1, 25, 0);
+            item[34] = new Item("Cave shroom", ItemType.CONSUMABLE, "/assets/Resource/caveShroom.png", "/assets/Resource/caveShroom_floor.png", 1, 15, 0);
         } catch (Exception e) {
         }
     }

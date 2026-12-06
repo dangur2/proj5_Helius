@@ -6,7 +6,7 @@ public class RandomSpawnCatalog{
     private final ItemCatalog itemCatalog;
     
     public RandomSpawnCatalog(ItemCatalog itemCatalog){
-        groundItems = new ItemSpawn[8];
+        groundItems = new ItemSpawn[9];
         this.itemCatalog = itemCatalog;
         loadGroundItems();
     }
@@ -52,6 +52,11 @@ public class RandomSpawnCatalog{
             groundItems[7].item = itemCatalog.getItem(7);
             groundItems[7].spawnWeigth = 45;
             groundItems[7].spawnableTiles.addAll(List.of(TileType.GRASS, TileType.DIRT, TileType.CAVE));
+
+            groundItems[8] = new ItemSpawn();
+            groundItems[8].item = itemCatalog.getItem(34);
+            groundItems[8].spawnWeigth = 15;
+            groundItems[8].spawnableTiles.addAll(List.of(TileType.CAVE));
 
         } catch (Exception e) {}
     }

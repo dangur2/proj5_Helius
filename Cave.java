@@ -23,7 +23,7 @@ public class Cave implements Level{
     public void loadResources(){
         worldSpawn.clearCave();
         System.out.println("clearing cave");
-        worldSpawn.generateSpawns(List.of(7,8), List.of(7),List.of(0), 10, 30, 1,0);
+        worldSpawn.generateSpawns(List.of(7,8), List.of(7,8),List.of(0), 10, 30, 1,0);
         System.out.println("spawning cave resources");
     }
 
