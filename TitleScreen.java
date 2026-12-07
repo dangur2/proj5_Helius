@@ -32,7 +32,7 @@ public class TitleScreen extends JPanel implements ClickListener {
 
     private void createButtonBounds() {
         for (int i = 0; i < 2; i++) {
-            buttons.add(new Rectangle(380, 219 + (i * 50), 48, 60));
+            buttons.add(new Rectangle(320, 210 + (i * 50), 160, 35));
         }
     }
 
